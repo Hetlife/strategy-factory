@@ -181,7 +181,7 @@
   "event_cement_t30": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 1.004163393664922,
+   "equity": 1.0028579812531575,
    "peak": 1.0157196282717689,
    "positions": {},
    "trades": 6,
@@ -699,7 +699,7 @@
   "event_cement_t40": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9832311936953416,
+   "equity": 0.9819529931435377,
    "peak": 1.0,
    "positions": {},
    "trades": 0,
@@ -1217,7 +1217,7 @@
   "event_cement_t50": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9832311936953416,
+   "equity": 0.9819529931435377,
    "peak": 1.0,
    "positions": {},
    "trades": 0,
@@ -1735,7 +1735,7 @@
   "event_infra_t30": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9822186545314247,
+   "equity": 0.9809417702805339,
    "peak": 1.0,
    "positions": {},
    "trades": 2,
@@ -2253,7 +2253,7 @@
   "event_infra_t40": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9832311936953416,
+   "equity": 0.9819529931435377,
    "peak": 1.0,
    "positions": {},
    "trades": 0,
@@ -2771,7 +2771,7 @@
   "event_infra_t50": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9832311936953416,
+   "equity": 0.9819529931435377,
    "peak": 1.0,
    "positions": {},
    "trades": 0,
@@ -3289,7 +3289,7 @@
   "event_steel_t30": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9979337740095696,
+   "equity": 0.9966364601033572,
    "peak": 1.0,
    "positions": {},
    "trades": 8,
@@ -3807,7 +3807,7 @@
   "event_steel_t40": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 1.0197597338876905,
+   "equity": 1.0184340462336365,
    "peak": 1.0197597338876905,
    "positions": {},
    "trades": 4,
@@ -4325,7 +4325,7 @@
   "event_steel_t50": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 1.0197597338876905,
+   "equity": 1.0184340462336365,
    "peak": 1.0197597338876905,
    "positions": {},
    "trades": 4,
@@ -4843,7 +4843,7 @@
   "mom_cement_lb40": {
    "rung": 0,
    "days_on_rung": 53,
-   "equity": 1.000242843868029,
+   "equity": 0.9989425281710007,
    "peak": 1.0108956134680558,
    "positions": {
     "ULTRACEMCO.NS": 0.5,
@@ -5129,7 +5129,7 @@
   "mom_cement_lb60": {
    "rung": 0,
    "days_on_rung": 53,
-   "equity": 0.9857574218147905,
+   "equity": 0.9844759371664313,
    "peak": 1.0011244518720823,
    "positions": {
     "ULTRACEMCO.NS": 0.5,
@@ -6241,7 +6241,7 @@
   "mom_pipes_tiles_lb60": {
    "rung": 0,
    "days_on_rung": 47,
-   "equity": 1.0155610059896756,
+   "equity": 1.014240776681889,
    "peak": 1.020466086487553,
    "positions": {
     "KAJARIACER.NS": 1.0
@@ -6691,7 +6691,7 @@
   "input_cost_lag": {
    "rung": 0,
    "days_on_rung": 100,
-   "equity": 0.9571338163149286,
+   "equity": 0.9558895423537191,
    "peak": 1.0116613804011818,
    "positions": {
     "ULTRACEMCO.NS": 0.14285714285714285,
@@ -7917,7 +7917,7 @@
   "input_cost_crude_steel": {
    "rung": 0,
    "days_on_rung": 63,
-   "equity": 0.9216967508133239,
+   "equity": 0.9204985450372666,
    "peak": 1.0,
    "positions": {
     "TATASTEEL.NS": 0.25,
@@ -8740,7 +8740,7 @@
   "event_cement_t17": {
    "rung": 0,
    "days_on_rung": 16,
-   "equity": 1.0128950097337333,
+   "equity": 1.0115782462210794,
    "peak": 1.073997113915309,
    "positions": {},
    "trades": 7,
@@ -8838,7 +8838,7 @@
   "event_infra_t20": {
    "rung": 0,
    "days_on_rung": 61,
-   "equity": 1.0547465504727949,
+   "equity": 1.0533753799571803,
    "peak": 1.0611020721352837,
    "positions": {},
    "trades": 14,
@@ -9161,7 +9161,7 @@
   "event_steel_t22": {
    "rung": 0,
    "days_on_rung": 61,
-   "equity": 0.9674248674416622,
+   "equity": 0.9661672151139881,
    "peak": 1.007384125775764,
    "positions": {
     "JSWSTEEL.NS": 0.3333333333333333,
@@ -9488,7 +9488,7 @@
   "mom_nifty100_lb90": {
    "rung": 0,
    "days_on_rung": 60,
-   "equity": 0.9333101470871655,
+   "equity": 0.9320968438959523,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1,
