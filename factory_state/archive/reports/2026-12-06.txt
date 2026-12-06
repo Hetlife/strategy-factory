@@ -1,0 +1,38 @@
+               strategy  rung capital  days  trades  equity  sharpe    dd   verdict paper_pnl  post_tax_expectancy tax_basis
+        nifty_benchmark     0    Rs 0    66       1   1.052    1.27 -0.9% BENCHMARK Rs +5,236             0.000487      STCG
+   mom_pipes_tiles_lb60     0    Rs 0    50       7   1.033    1.20 -0.1%      hold Rs +3,344             0.000899      STCG
+        mom_cement_lb40     0    Rs 0    56      16   0.998    0.45 -3.0%      hold   Rs -168             0.000311      STCG
+        mom_cement_lb60     0    Rs 0    56      15   0.979    0.06 -3.4%      hold Rs -2,061             0.000047      STCG
+        event_steel_t22     0    Rs 0    64      19   0.963   -0.19 -4.4%      hold Rs -3,655            -0.000122      STCG
+      mom_nifty100_lb90     0    Rs 0    63      52   0.952   -0.59 -4.8%      hold Rs -4,787            -0.000320      STCG
+         input_cost_lag     0    Rs 0   103      11   0.943   -2.23 -6.8%      hold Rs -5,716            -0.001210      STCG
+       event_cement_t30     0    Rs 0   103       6   1.002     NaN -1.4%      hold   Rs +155             0.002703      STCG
+       event_cement_t40     0    Rs 0   103       0   0.981     NaN -1.9%      hold Rs -1,932             0.000000      STCG
+       event_cement_t50     0    Rs 0   103       0   0.981     NaN -1.9%      hold Rs -1,932             0.000000      STCG
+        event_infra_t30     0    Rs 0   103       2   0.980     NaN -2.0%      hold Rs -2,033             0.000594      STCG
+        event_infra_t40     0    Rs 0   103       0   0.981     NaN -1.9%      hold Rs -1,932             0.000000      STCG
+        event_infra_t50     0    Rs 0   103       0   0.981     NaN -1.9%      hold Rs -1,932             0.000000      STCG
+        event_steel_t30     0    Rs 0   103       8   0.995     NaN -0.5%      hold   Rs -466             0.002048      STCG
+        event_steel_t40     0    Rs 0   103       4   1.017     NaN -0.3%      hold Rs +1,711             0.007585      STCG
+        event_steel_t50     0    Rs 0   103       4   1.017     NaN -0.3%      hold Rs +1,711             0.007585      STCG
+input_cost_crude_cement     0    Rs 0    66       5     NaN     NaN  nan%      hold   Rs +nan                  NaN      STCG
+ input_cost_crude_steel     0    Rs 0    66       5   0.916     NaN -8.4%      hold Rs -8,378            -0.002828      STCG
+       event_cement_t17     0    Rs 0    19       9   0.981     NaN -8.7%      hold Rs -1,934            -0.000591      STCG
+        event_infra_t20     0    Rs 0    64      16   1.020     NaN -3.8%      hold Rs +2,040             0.002456      STCG
+
+Note: post_tax_expectancy/tax_basis are ranking context only, NOT part of the PROMOTE/DEMOTE verdict above (verdict stays pre-tax per RULES). The Rs 1.25L/yr LTCG exemption is annual and account-wide, not credited per-strategy here -- see post_tax_expectancy()'s docstring.
+
+Rungs: 0=paper, then Rs 25,000 / Rs 50,000 / Rs 100,000 / Rs 200,000 per strategy. Real-money rungs mean YOU place/fund those trades deliberately.
+
+--- Risk Manager (advisory, read-only) ---
+  Real-money exposure across all rungs: Rs 0
+  Sector concentration (live contestants): cement: 8 live, infra: 4 live, nifty100: 1 live, pipes_tiles: 1 live, steel: 5 live, unknown: 1 live
+  Drawdown correlation check: 2/20 live contestants in elevated drawdown -- not flagged.
+  Portfolio (all profiles): real Rs 0 [A: Rs 0, B: Rs 0, C: Rs 0]; paper-view blended max DD -7.72%
+
+--- Weekly digest (plain-English) ---
+  20 strategies are currently active.
+  No strategy earned a promotion this round -- that's normal and expected in Phase 0/1, not a failure.
+  Best performer right now: nifty_benchmark (equity 1.052, meaning a gain of 5.2% since it started).
+  Weakest performer: input_cost_crude_steel (equity 0.916).
+  Reminder: every strategy above rung 0 is still paper money unless you personally funded and placed a real trade -- nothing here spends real capital on its own.
