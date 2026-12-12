@@ -180,7 +180,7 @@
  "contestants": {
   "event_cement_t30": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 1.0015542658775285,
    "peak": 1.0157196282717689,
    "positions": {},
@@ -720,6 +720,11 @@
      "2026-12-11",
      0.0,
      1.00155
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     1.00155
     ]
    ],
    "lineage": null,
@@ -728,7 +733,7 @@
   },
   "event_cement_t40": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9806764542524511,
    "peak": 1.0,
    "positions": {},
@@ -1266,6 +1271,11 @@
     ],
     [
      "2026-12-11",
+     0.0,
+     0.98068
+    ],
+    [
+     "2026-12-10",
      0.0,
      0.98068
     ]
@@ -1276,7 +1286,7 @@
   },
   "event_cement_t50": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9806764542524511,
    "peak": 1.0,
    "positions": {},
@@ -1816,6 +1826,11 @@
      "2026-12-11",
      0.0,
      0.98068
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.98068
     ]
    ],
    "lineage": null,
@@ -1824,7 +1839,7 @@
   },
   "event_infra_t30": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9796665459791692,
    "peak": 1.0,
    "positions": {},
@@ -2364,6 +2379,11 @@
      "2026-12-11",
      0.0,
      0.97967
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.97967
     ]
    ],
    "lineage": null,
@@ -2372,7 +2392,7 @@
   },
   "event_infra_t40": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9806764542524511,
    "peak": 1.0,
    "positions": {},
@@ -2910,6 +2930,11 @@
     ],
     [
      "2026-12-11",
+     0.0,
+     0.98068
+    ],
+    [
+     "2026-12-10",
      0.0,
      0.98068
     ]
@@ -2920,7 +2945,7 @@
   },
   "event_infra_t50": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9806764542524511,
    "peak": 1.0,
    "positions": {},
@@ -3460,6 +3485,11 @@
      "2026-12-11",
      0.0,
      0.98068
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.98068
     ]
    ],
    "lineage": null,
@@ -3468,7 +3498,7 @@
   },
   "event_steel_t30": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 0.9953408327052228,
    "peak": 1.0,
    "positions": {},
@@ -4008,6 +4038,11 @@
      "2026-12-11",
      0.0,
      0.99534
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.99534
     ]
    ],
    "lineage": null,
@@ -4016,7 +4051,7 @@
   },
   "event_steel_t40": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 1.0171100819735328,
    "peak": 1.0197597338876905,
    "positions": {},
@@ -4554,6 +4589,11 @@
     ],
     [
      "2026-12-11",
+     0.0,
+     1.01711
+    ],
+    [
+     "2026-12-10",
      0.0,
      1.01711
     ]
@@ -4564,7 +4604,7 @@
   },
   "event_steel_t50": {
    "rung": 0,
-   "days_on_rung": 106,
+   "days_on_rung": 107,
    "equity": 1.0171100819735328,
    "peak": 1.0197597338876905,
    "positions": {},
@@ -5104,6 +5144,11 @@
      "2026-12-11",
      0.0,
      1.01711
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     1.01711
     ]
    ],
    "lineage": null,
@@ -5112,17 +5157,17 @@
   },
   "mom_cement_lb40": {
    "rung": 0,
-   "days_on_rung": 59,
-   "equity": 0.9880851992209022,
+   "days_on_rung": 60,
+   "equity": 0.9867601797174932,
    "peak": 1.028781290992769,
    "positions": {
     "ULTRACEMCO.NS": 0.5,
     "SHREECEM.NS": 0.5
    },
    "trades": 16,
-   "days_in_market": 58,
-   "sum_ret": 0.011140290150534277,
-   "sum_sq": 0.010240851013429428,
+   "days_in_market": 59,
+   "sum_ret": 0.009799292932426179,
+   "sum_sq": 0.010242649286968402,
    "paper_failures": 1,
    "retired": false,
    "history": [
@@ -5420,6 +5465,11 @@
      "2026-12-11",
      -0.008191,
      0.98809
+    ],
+    [
+     "2026-12-10",
+     -0.001341,
+     0.98676
     ]
    ],
    "lineage": null,
@@ -5428,17 +5478,17 @@
   },
   "mom_cement_lb60": {
    "rung": 0,
-   "days_on_rung": 59,
-   "equity": 0.9696929328031137,
+   "days_on_rung": 60,
+   "equity": 0.9683925772778057,
    "peak": 1.0138825778533904,
    "positions": {
     "ULTRACEMCO.NS": 0.5,
     "SHREECEM.NS": 0.5
    },
    "trades": 16,
-   "days_in_market": 58,
-   "sum_ret": -0.006666872798082946,
-   "sum_sq": 0.01220000402566892,
+   "days_in_market": 59,
+   "sum_ret": -0.008007870016191044,
+   "sum_sq": 0.012201802299207894,
    "paper_failures": 1,
    "retired": false,
    "history": [
@@ -5736,6 +5786,11 @@
      "2026-12-11",
      -0.008191,
      0.96969
+    ],
+    [
+     "2026-12-10",
+     -0.001341,
+     0.96839
     ]
    ],
    "lineage": null,
@@ -6570,16 +6625,16 @@
   },
   "mom_pipes_tiles_lb60": {
    "rung": 0,
-   "days_on_rung": 53,
-   "equity": 1.0174411602680762,
+   "days_on_rung": 54,
+   "equity": 0.9970348649160697,
    "peak": 1.0347856561830977,
    "positions": {
     "KAJARIACER.NS": 1.0
    },
    "trades": 7,
-   "days_in_market": 52,
-   "sum_ret": 0.03958428282692546,
-   "sum_sq": 0.011168861790201115,
+   "days_in_market": 53,
+   "sum_ret": 0.01952779587820626,
+   "sum_sq": 0.01157112445892526,
    "paper_failures": 1,
    "retired": false,
    "history": [
@@ -6847,6 +6902,11 @@
      "2026-12-11",
      -0.015482,
      1.01744
+    ],
+    [
+     "2026-12-10",
+     -0.020056,
+     0.99703
     ]
    ],
    "lineage": null,
@@ -7050,8 +7110,8 @@
   },
   "input_cost_lag": {
    "rung": 0,
-   "days_on_rung": 106,
-   "equity": 0.9246566464418049,
+   "days_on_rung": 107,
+   "equity": 0.9184519128319342,
    "peak": 1.0116613804011818,
    "positions": {
     "ULTRACEMCO.NS": 0.14285714285714285,
@@ -7063,9 +7123,9 @@
     "DALBHARAT.NS": 0.14285714285714285
    },
    "trades": 11,
-   "days_in_market": 24,
-   "sum_ret": -0.05113349571268977,
-   "sum_sq": 0.0026833438926925244,
+   "days_in_market": 25,
+   "sum_ret": -0.05784380665215828,
+   "sum_sq": 0.0027283721655968754,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -7598,6 +7658,11 @@
      "2026-12-11",
      -0.013099,
      0.92466
+    ],
+    [
+     "2026-12-10",
+     -0.00671,
+     0.91845
     ]
    ],
    "lineage": null,
@@ -7965,7 +8030,7 @@
   },
   "input_cost_crude_cement": {
    "rung": 0,
-   "days_on_rung": 69,
+   "days_on_rung": 70,
    "equity": NaN,
    "peak": 1.0277157647977602,
    "positions": {
@@ -7978,7 +8043,7 @@
     "DALBHARAT.NS": 0.14285714285714285
    },
    "trades": 7,
-   "days_in_market": 21,
+   "days_in_market": 22,
    "sum_ret": NaN,
    "sum_sq": NaN,
    "paper_failures": 0,
@@ -8328,6 +8393,11 @@
      "2026-12-11",
      -0.013099,
      NaN
+    ],
+    [
+     "2026-12-10",
+     -0.00671,
+     NaN
     ]
    ],
    "lineage": null,
@@ -8336,8 +8406,8 @@
   },
   "input_cost_crude_steel": {
    "rung": 0,
-   "days_on_rung": 69,
-   "equity": 0.9086283940937887,
+   "days_on_rung": 70,
+   "equity": 0.8890367047790417,
    "peak": 1.0,
    "positions": {
     "TATASTEEL.NS": 0.25,
@@ -8346,9 +8416,9 @@
     "SAIL.NS": 0.25
    },
    "trades": 7,
-   "days_in_market": 21,
-   "sum_ret": -0.0717208958657278,
-   "sum_sq": 0.004691300066777452,
+   "days_in_market": 22,
+   "sum_ret": -0.09328272404773896,
+   "sum_sq": 0.005156212501328023,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -8696,6 +8766,11 @@
      "2026-12-11",
      -0.017837,
      0.90863
+    ],
+    [
+     "2026-12-10",
+     -0.021562,
+     0.88904
     ]
    ],
    "lineage": null,
@@ -8704,16 +8779,16 @@
   },
   "nifty_benchmark": {
    "rung": 0,
-   "days_on_rung": 69,
-   "equity": 1.0601575233261287,
+   "days_on_rung": 70,
+   "equity": 1.0501983756062248,
    "peak": 1.0626074738448952,
    "positions": {
     "^NSEI": 1.0
    },
    "trades": 1,
-   "days_in_market": 98,
-   "sum_ret": 0.06530340357403253,
-   "sum_sq": 0.0056081295876763216,
+   "days_in_market": 99,
+   "sum_ret": 0.055909377214008016,
+   "sum_sq": 0.005696377318929157,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -9211,6 +9286,11 @@
      "2026-12-11",
      -0.002306,
      1.06016
+    ],
+    [
+     "2026-12-10",
+     -0.009394,
+     1.0502
     ]
    ],
    "lineage": null,
@@ -9219,7 +9299,7 @@
   },
   "event_cement_t17": {
    "rung": 0,
-   "days_on_rung": 22,
+   "days_on_rung": 23,
    "equity": 0.9621141395866915,
    "peak": 1.073997113915309,
    "positions": {},
@@ -9339,6 +9419,11 @@
      "2026-12-11",
      -0.018112,
      0.96211
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.96211
     ]
    ],
    "lineage": null,
@@ -9347,7 +9432,7 @@
   },
   "event_infra_t20": {
    "rung": 0,
-   "days_on_rung": 67,
+   "days_on_rung": 68,
    "equity": 1.0203977583118216,
    "peak": 1.0611020721352837,
    "positions": {},
@@ -9692,6 +9777,11 @@
      "2026-12-11",
      0.0,
      1.0204
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     1.0204
     ]
    ],
    "lineage": null,
@@ -9700,7 +9790,7 @@
   },
   "event_steel_t22": {
    "rung": 0,
-   "days_on_rung": 67,
+   "days_on_rung": 68,
    "equity": 0.9634452702833656,
    "peak": 1.007384125775764,
    "positions": {},
@@ -10045,6 +10135,11 @@
      "2026-12-11",
      0.0,
      0.96345
+    ],
+    [
+     "2026-12-10",
+     0.0,
+     0.96345
     ]
    ],
    "lineage": null,
@@ -10053,25 +10148,25 @@
   },
   "mom_nifty100_lb90": {
    "rung": 0,
-   "days_on_rung": 66,
-   "equity": 0.9599725232721493,
+   "days_on_rung": 67,
+   "equity": 0.9529877286736096,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1,
-    "ETERNAL.NS": 0.1,
     "PNB.NS": 0.1,
-    "KOTAKBANK.NS": 0.1,
+    "ETERNAL.NS": 0.1,
     "BOSCHLTD.NS": 0.1,
+    "KOTAKBANK.NS": 0.1,
     "INDHOTEL.NS": 0.1,
     "DRREDDY.NS": 0.1,
     "DLF.NS": 0.1,
     "BANKBARODA.NS": 0.1,
-    "HDFCBANK.NS": 0.1
+    "UNIONBANK.NS": 0.1
    },
-   "trades": 55,
-   "days_in_market": 65,
-   "sum_ret": -0.01650772348551664,
-   "sum_sq": 0.007394171369184471,
+   "trades": 56,
+   "days_in_market": 66,
+   "sum_ret": -0.023783759444057875,
+   "sum_sq": 0.007447112068454456,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -10404,6 +10499,11 @@
      "2026-12-11",
      -0.008584,
      0.95997
+    ],
+    [
+     "2026-12-10",
+     -0.007276,
+     0.95299
     ]
    ],
    "lineage": null,
