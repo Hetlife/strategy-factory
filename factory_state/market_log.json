@@ -30646,5 +30646,463 @@
    "close": 25900.5996,
    "ret": -0.001192
   }
+ },
+ "2026-12-16": {
+  "ABB.NS": {
+   "close": 7441.5,
+   "ret": 0.00283
+  },
+  "ACC.NS": {
+   "close": 1140.2,
+   "ret": -0.011701
+  },
+  "ADANIENT.NS": {
+   "close": 2430.8999,
+   "ret": -0.005645
+  },
+  "ADANIGREEN.NS": {
+   "close": 1138.1,
+   "ret": -0.007932
+  },
+  "ADANIPORTS.NS": {
+   "close": 1830.2,
+   "ret": -0.00419
+  },
+  "ADANIPOWER.NS": {
+   "close": 191.65,
+   "ret": -0.003846
+  },
+  "AMBUJACEM.NS": {
+   "close": 351.65,
+   "ret": -0.019107
+  },
+  "APOLLOHOSP.NS": {
+   "close": 9576.5,
+   "ret": 0.0
+  },
+  "ASIANPAINT.NS": {
+   "close": 2615.0,
+   "ret": -0.005212
+  },
+  "ASTRAL.NS": {
+   "close": 1225.6,
+   "ret": -0.003496
+  },
+  "AXISBANK.NS": {
+   "close": 1450.3,
+   "ret": -0.008206
+  },
+  "BAJAJ-AUTO.NS": {
+   "close": 10485.0,
+   "ret": -0.013919
+  },
+  "BAJAJFINSV.NS": {
+   "close": 1884.4,
+   "ret": -0.007949
+  },
+  "BAJAJHLDNG.NS": {
+   "close": 11710.0,
+   "ret": -0.031431
+  },
+  "BAJFINANCE.NS": {
+   "close": 1083.7,
+   "ret": -0.017943
+  },
+  "BANKBARODA.NS": {
+   "close": 288.55,
+   "ret": -0.026649
+  },
+  "BEL.NS": {
+   "close": 427.5,
+   "ret": 0.001405
+  },
+  "BHARTIARTL.NS": {
+   "close": 2018.2,
+   "ret": -0.001484
+  },
+  "BOSCHLTD.NS": {
+   "close": 57920.0,
+   "ret": -0.001379
+  },
+  "BPCL.NS": {
+   "close": 297.3,
+   "ret": -0.012292
+  },
+  "BRITANNIA.NS": {
+   "close": 4917.0,
+   "ret": 0.003879
+  },
+  "BZ=F": {
+   "close": 82.22,
+   "ret": -0.011422
+  },
+  "CANBK.NS": {
+   "close": 126.31,
+   "ret": -0.026438
+  },
+  "CERA.NS": {
+   "close": 4904.5,
+   "ret": -0.01308
+  },
+  "CGPOWER.NS": {
+   "close": 794.85,
+   "ret": 0.006139
+  },
+  "CHOLAFIN.NS": {
+   "close": 1747.0,
+   "ret": -0.017601
+  },
+  "CIPLA.NS": {
+   "close": 1521.1,
+   "ret": -0.001248
+  },
+  "COALINDIA.NS": {
+   "close": 387.05,
+   "ret": 0.005455
+  },
+  "CUMMINSIND.NS": {
+   "close": 4297.7002,
+   "ret": 0.01337
+  },
+  "DALBHARAT.NS": {
+   "close": 1361.7,
+   "ret": -0.00823
+  },
+  "DIVISLAB.NS": {
+   "close": 12736.0,
+   "ret": -0.014241
+  },
+  "DLF.NS": {
+   "close": 800.1,
+   "ret": -0.012527
+  },
+  "DMART.NS": {
+   "close": 3501.0,
+   "ret": 0.006787
+  },
+  "DRREDDY.NS": {
+   "close": 1366.9,
+   "ret": -0.004153
+  },
+  "EICHERMOT.NS": {
+   "close": 8400.5,
+   "ret": -0.007033
+  },
+  "ENRIN.NS": {
+   "close": 3422.2,
+   "ret": 0.009499
+  },
+  "ETERNAL.NS": {
+   "close": 410.6,
+   "ret": 0.004895
+  },
+  "GAIL.NS": {
+   "close": 187.53,
+   "ret": 0.004715
+  },
+  "GODREJCP.NS": {
+   "close": 905.0,
+   "ret": 0.002603
+  },
+  "GRASIM.NS": {
+   "close": 3143.0,
+   "ret": 0.006436
+  },
+  "HAL.NS": {
+   "close": 5515.0,
+   "ret": 0.000998
+  },
+  "HCLTECH.NS": {
+   "close": 1471.6,
+   "ret": -0.037415
+  },
+  "HDFCAMC.NS": {
+   "close": 2673.8,
+   "ret": -0.030529
+  },
+  "HDFCBANK.NS": {
+   "close": 871.7,
+   "ret": -0.00286
+  },
+  "HDFCLIFE.NS": {
+   "close": 608.8,
+   "ret": -0.000821
+  },
+  "HGINFRA.NS": {
+   "close": 379.0,
+   "ret": -0.003287
+  },
+  "HINDALCO.NS": {
+   "close": 931.65,
+   "ret": 0.008334
+  },
+  "HINDUNILVR.NS": {
+   "close": 2174.8999,
+   "ret": -0.002339
+  },
+  "HINDZINC.NS": {
+   "close": 538.65,
+   "ret": 0.00382
+  },
+  "HYUNDAI.NS": {
+   "close": 1923.8,
+   "ret": -0.020568
+  },
+  "ICICIBANK.NS": {
+   "close": 1648.6,
+   "ret": -0.011334
+  },
+  "INDHOTEL.NS": {
+   "close": 906.75,
+   "ret": -0.005102
+  },
+  "INDIGO.NS": {
+   "close": 5773.5,
+   "ret": 0.005486
+  },
+  "INFY.NS": {
+   "close": 1126.0,
+   "ret": -0.032729
+  },
+  "IOC.NS": {
+   "close": 145.11,
+   "ret": -0.006436
+  },
+  "IRB.NS": {
+   "close": 16.17,
+   "ret": 0.006223
+  },
+  "IRFC.NS": {
+   "close": 77.58,
+   "ret": -0.006276
+  },
+  "ITC.NS": {
+   "close": 299.9,
+   "ret": 0.002675
+  },
+  "JINDALSTEL.NS": {
+   "close": 1107.4,
+   "ret": 0.006361
+  },
+  "JIOFIN.NS": {
+   "close": 212.2,
+   "ret": -0.001177
+  },
+  "JKCEMENT.NS": {
+   "close": 5054.0,
+   "ret": -0.00902
+  },
+  "JSWSTEEL.NS": {
+   "close": 1321.2,
+   "ret": 0.014357
+  },
+  "KAJARIACER.NS": {
+   "close": 1099.8,
+   "ret": -0.009814
+  },
+  "KNRCON.NS": {
+   "close": 100.36,
+   "ret": 0.030073
+  },
+  "KOTAKBANK.NS": {
+   "close": 519.05,
+   "ret": 0.005521
+  },
+  "LODHA.NS": {
+   "close": 1243.5,
+   "ret": -0.003606
+  },
+  "LT.NS": {
+   "close": 4352.0,
+   "ret": 0.021356
+  },
+  "LTM.NS": {
+   "close": 4342.5,
+   "ret": -0.030129
+  },
+  "M&M.NS": {
+   "close": 3492.2,
+   "ret": -0.008799
+  },
+  "MARUTI.NS": {
+   "close": 13615.0,
+   "ret": -0.002783
+  },
+  "MAXHEALTH.NS": {
+   "close": 1121.0,
+   "ret": 0.024399
+  },
+  "MAZDOCK.NS": {
+   "close": 1887.9,
+   "ret": -0.007831
+  },
+  "MOTHERSON.NS": {
+   "close": 167.9,
+   "ret": -0.006509
+  },
+  "MUTHOOTFIN.NS": {
+   "close": 2528.3,
+   "ret": 0.013387
+  },
+  "NESTLEIND.NS": {
+   "close": 1312.2,
+   "ret": 0.019343
+  },
+  "NTPC.NS": {
+   "close": 320.75,
+   "ret": 0.005486
+  },
+  "ONGC.NS": {
+   "close": 218.02,
+   "ret": 9.2e-05
+  },
+  "PFC.NS": {
+   "close": 315.7,
+   "ret": -0.000949
+  },
+  "PIDILITIND.NS": {
+   "close": 1637.9,
+   "ret": -0.004134
+  },
+  "PNB.NS": {
+   "close": 143.31,
+   "ret": -0.012677
+  },
+  "PNCINFRA.NS": {
+   "close": 128.21,
+   "ret": 0.016652
+  },
+  "POWERGRID.NS": {
+   "close": 264.9,
+   "ret": 0.005313
+  },
+  "RAMCOCEM.NS": {
+   "close": 773.8,
+   "ret": -0.015459
+  },
+  "RECLTD.NS": {
+   "close": 284.75,
+   "ret": 0.0
+  },
+  "RELIANCE.NS": {
+   "close": 1256.6,
+   "ret": -0.01133
+  },
+  "SAIL.NS": {
+   "close": 155.73,
+   "ret": -0.001667
+  },
+  "SBILIFE.NS": {
+   "close": 1815.0,
+   "ret": 0.023112
+  },
+  "SBIN.NS": {
+   "close": 1089.6,
+   "ret": -0.026621
+  },
+  "SHREECEM.NS": {
+   "close": 23475.0,
+   "ret": -0.017166
+  },
+  "SHRIRAMFIN.NS": {
+   "close": 887.35,
+   "ret": -0.010758
+  },
+  "SIEMENS.NS": {
+   "close": 3771.0,
+   "ret": 0.018749
+  },
+  "SOLARINDS.NS": {
+   "close": 20095.0,
+   "ret": 0.011069
+  },
+  "SUNPHARMA.NS": {
+   "close": 2067.7,
+   "ret": 0.012288
+  },
+  "SUPREMEIND.NS": {
+   "close": 2991.7,
+   "ret": -0.013422
+  },
+  "TATACAP.NS": {
+   "close": 334.3,
+   "ret": -0.011093
+  },
+  "TATACONSUM.NS": {
+   "close": 1149.8,
+   "ret": 0.005158
+  },
+  "TATAPOWER.NS": {
+   "close": 327.25,
+   "ret": 0.007543
+  },
+  "TATASTEEL.NS": {
+   "close": 161.92,
+   "ret": 0.012
+  },
+  "TCS.NS": {
+   "close": 2580.0,
+   "ret": -0.019011
+  },
+  "TECHM.NS": {
+   "close": 941.55,
+   "ret": -0.01753
+  },
+  "TITAN.NS": {
+   "close": 4764.8999,
+   "ret": -0.004097
+  },
+  "TMCV.NS": {
+   "close": 412.95,
+   "ret": 0.006459
+  },
+  "TMPV.NS": {
+   "close": 259.05,
+   "ret": -0.009748
+  },
+  "TORNTPHARM.NS": {
+   "close": 5191.5,
+   "ret": 0.01934
+  },
+  "TRENT.NS": {
+   "close": 3118.0,
+   "ret": -0.026902
+  },
+  "TVSMOTOR.NS": {
+   "close": 4338.2002,
+   "ret": -0.030613
+  },
+  "ULTRACEMCO.NS": {
+   "close": 12126.0,
+   "ret": 0.001073
+  },
+  "UNIONBANK.NS": {
+   "close": 196.89,
+   "ret": -0.042364
+  },
+  "UNITDSPR.NS": {
+   "close": 1389.8,
+   "ret": -0.024702
+  },
+  "VBL.NS": {
+   "close": 416.65,
+   "ret": 0.007131
+  },
+  "VEDL.NS": {
+   "close": 232.88,
+   "ret": 0.009931
+  },
+  "WIPRO.NS": {
+   "close": 190.8,
+   "ret": -0.017457
+  },
+  "ZYDUSLIFE.NS": {
+   "close": 1260.0,
+   "ret": -0.003559
+  },
+  "^NSEI": {
+   "close": 25765.75,
+   "ret": -0.006392
+  }
  }
 }
