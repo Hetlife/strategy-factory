@@ -1,0 +1,39 @@
+               strategy  rung capital  days  trades  equity  sharpe     dd   verdict  paper_pnl  post_tax_expectancy tax_basis
+        nifty_benchmark     0    Rs 0    74       1   1.045    1.05  -1.7% BENCHMARK  Rs +4,475             0.000394      STCG
+   mom_pipes_tiles_lb60     0    Rs 0    58       7   0.984    0.18  -4.9%      hold  Rs -1,567             0.000131      STCG
+        mom_cement_lb40     0    Rs 0    64      17   0.970   -0.10  -5.7%      hold  Rs -3,022            -0.000062      STCG
+        event_steel_t22     0    Rs 0    72      19   0.961   -0.19  -4.6%      hold  Rs -3,906            -0.000122      STCG
+        mom_cement_lb60     0    Rs 0    64      16   0.956   -0.32  -5.7%      hold  Rs -4,368            -0.000227      STCG
+      mom_nifty100_lb90     0    Rs 0    71      60   0.949   -0.57  -5.1%      hold  Rs -5,146            -0.000295      STCG
+ input_cost_crude_steel     0    Rs 0    74       8   0.893   -3.82 -10.7%      hold Rs -10,742            -0.002666      STCG
+         input_cost_lag     0    Rs 0   111      12   0.878   -5.51 -13.2%    DEMOTE Rs -12,219            -0.002766      STCG
+       event_cement_t30     0    Rs 0   111       6   0.999     NaN  -1.7%      hold    Rs -105             0.002703      STCG
+       event_cement_t40     0    Rs 0   111       0   0.978     NaN  -2.2%      hold  Rs -2,187             0.000000      STCG
+       event_cement_t50     0    Rs 0   111       0   0.978     NaN  -2.2%      hold  Rs -2,187             0.000000      STCG
+        event_infra_t30     0    Rs 0   111       2   0.977     NaN  -2.3%      hold  Rs -2,288             0.000594      STCG
+        event_infra_t40     0    Rs 0   111       0   0.978     NaN  -2.2%      hold  Rs -2,187             0.000000      STCG
+        event_infra_t50     0    Rs 0   111       0   0.978     NaN  -2.2%      hold  Rs -2,187             0.000000      STCG
+        event_steel_t30     0    Rs 0   111       8   0.993     NaN  -0.7%      hold    Rs -725             0.002048      STCG
+        event_steel_t40     0    Rs 0   111       4   1.014     NaN  -0.5%      hold  Rs +1,447             0.007585      STCG
+        event_steel_t50     0    Rs 0   111       4   1.014     NaN  -0.5%      hold  Rs +1,447             0.007585      STCG
+input_cost_crude_cement     0    Rs 0    74       8     NaN     NaN   nan%      hold    Rs +nan                  NaN      STCG
+       event_cement_t17     0    Rs 0    27      12   0.960     NaN -10.7%      hold  Rs -4,039            -0.001377      STCG
+        event_infra_t20     0    Rs 0    72      18     NaN     NaN   nan%      hold    Rs +nan                  NaN      STCG
+
+Note: post_tax_expectancy/tax_basis are ranking context only, NOT part of the PROMOTE/DEMOTE verdict above (verdict stays pre-tax per RULES). The Rs 1.25L/yr LTCG exemption is annual and account-wide, not credited per-strategy here -- see post_tax_expectancy()'s docstring.
+
+Rungs: 0=paper, then Rs 25,000 / Rs 50,000 / Rs 100,000 / Rs 200,000 per strategy. Real-money rungs mean YOU place/fund those trades deliberately.
+
+--- Risk Manager (advisory, read-only) ---
+  Real-money exposure across all rungs: Rs 0
+  Sector concentration (live contestants): cement: 8 live, infra: 4 live, nifty100: 1 live, pipes_tiles: 1 live, steel: 5 live, unknown: 1 live
+  Drawdown correlation check: 2/20 live contestants in elevated drawdown -- not flagged.
+  Portfolio (all profiles): real Rs 0 [A: Rs 0, B: Rs 0, C: Rs 0]; paper-view blended max DD -1.40%
+
+--- Weekly digest (plain-English) ---
+  20 strategies are currently active.
+  No strategy earned a promotion this round -- that's normal and expected in Phase 0/1, not a failure.
+  1 strategy(ies) lost too much and got moved down a level (or retried from scratch if already on paper): input_cost_lag.
+  Best performer right now: nifty_benchmark (equity 1.045, meaning a gain of 4.5% since it started).
+  Weakest performer: input_cost_lag (equity 0.878).
+  Reminder: every strategy above rung 0 is still paper money unless you personally funded and placed a real trade -- nothing here spends real capital on its own.
