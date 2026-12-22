@@ -34,7 +34,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from factory import (STATE_DIR, UNIVERSE, ALL_TICKERS, LADDER,
+from factory import (STATE_DIR, LADDER, bank_key, download_closes,
                       IMPLS, seed_registry, round_trip_cost,
                      kill_switch_active)
 
@@ -55,11 +55,13 @@ def build_grid():
                 grid.append(("event_drift", sector, dict(
                     fn="event_drift", sector=sector, leader=leader,
                     threshold=threshold, hold=hold)))
-    for sector in ("cement", "infra", "pipes_tiles"):
+    for sector, top_frac in [("cement", 0.34), ("infra", 0.34),
+                             ("pipes_tiles", 0.34), ("nifty100", 0.10)]:
         for lookback in (20, 30, 40, 60, 90, 120):
             grid.append(("momentum", sector, dict(
-                fn="momentum", sector=sector, lookback=lookback, top_frac=0.34)))
-    for sector, proxy in [("cement", "TATASTEEL.NS")]:
+                fn="momentum", sector=sector, lookback=lookback, top_frac=top_frac)))
+    for sector, proxy in [("cement", "TATASTEEL.NS"),
+                          ("cement", "BZ=F"), ("steel", "BZ=F")]:
         for lb in (10, 15, 20, 30, 40):
             for drop in (-0.03, -0.04, -0.05, -0.06, -0.08):
                 grid.append(("input_cost", sector, dict(
@@ -67,9 +69,7 @@ def build_grid():
     return grid
 
 def fetch_history():
-    import yfinance as yf
-    px = yf.download(ALL_TICKERS, period=TRAIN_PERIOD, auto_adjust=True,
-                      progress=False)["Close"]
+    px = download_closes(TRAIN_PERIOD)
     return px.dropna(how="all").ffill()
 
 # ---------------- offline backtest (mirrors factory.py's no-lookahead order) --
@@ -80,7 +80,7 @@ def backtest(px, params, warmup=130):
     trip is a day with turnover > 0.01, same convention factory.py's own
     update() uses for s["trades"]."""
     fn = IMPLS[params["fn"]]
-    rets = px.pct_change()
+    rets = px.pct_change().fillna(0.0)   # as in factory._record_session()
     positions = {}
     daily_net = []
     n_trades = 0
@@ -156,7 +156,7 @@ def train():
     px = fetch_history()
     grid = build_grid()
     print(f"Backtesting {len(grid)} parameter candidates across "
-          f"{len({(f, s) for f, s, _ in grid})} (family, sector) buckets...")
+          f"{len({(f, bank_key(p)) for f, _, p in grid})} (family, sector) buckets...")
 
     buckets = {}
     for fn, sector, params in grid:
@@ -164,7 +164,7 @@ def train():
         if net.empty:
             continue
         scores = score_candidate(net, n_trades)
-        buckets.setdefault((fn, sector), []).append({**scores, "params": params})
+        buckets.setdefault((fn, bank_key(params)), []).append({**scores, "params": params})
 
     bank = {}
     for (fn, sector), candidates in buckets.items():

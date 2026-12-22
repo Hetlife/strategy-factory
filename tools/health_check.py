@@ -37,6 +37,7 @@ it stops needing to be re-said (and re-forgotten) every firing.
 """
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -213,6 +214,20 @@ def check_duplicate_dates(profile, ledger_data=None, root=None):
         return [("info", msg + ". Known historical duplicates; cleanup is the "
                  "owner's call, nothing to fix here.")]
     return [("warning", msg + ". A non-default profile should never have these.")]
+
+
+def check_finite_records(profile, ledger_data):
+    """A contestant whose equity or running totals are NaN/inf is frozen: it can
+    never be promoted, demoted or learned from. ERROR, so the supervisor goes
+    red. Two sat like this unnoticed in Nov-Dec 2026 (bug_log.md,
+    nan-equity-freezes-contestant)."""
+    bad = sorted(n for n, c in (ledger_data.get("contestants") or {}).items()
+                 if isinstance(c, dict) and not all(
+                     math.isfinite(c.get(k, 0.0)) for k in ("equity", "sum_ret", "sum_sq")))
+    if not bad:
+        return []
+    return [("error", f"[{profile}] damaged (NaN) record for {', '.join(bad)} -- "
+             f"run Acceleration Tools > repair-nan-dryrun, then repair-nan-apply")]
 
 
 def check_registry_drift(ledger_path=None, ledger_data=None):
@@ -488,6 +503,7 @@ def run_all(ledger_path=None, state_path=None, live=False, profile=None,
         findings += check_stale_ledger(profile, ledger_data=ledger_data, today=today,
                                        profiles_dir=profiles_dir, root=root)
         findings += check_duplicate_dates(profile, ledger_data=ledger_data)
+        findings += check_finite_records(profile, ledger_data)
     if log_data is not None:
         findings += check_phantom_days(log_data=log_data, macro=macro)
     # state.json/CLAUDE.md/bug_log.md aren't subject to the same
