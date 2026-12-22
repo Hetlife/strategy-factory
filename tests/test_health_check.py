@@ -127,6 +127,10 @@ class HealthCheckProfileTest(unittest.TestCase):
         orig = hc._utc_today
         hc._utc_today = lambda: pinned
         self.addCleanup(setattr, hc, "_utc_today", orig)
+        # a damaged live ledger is the supervisor's alarm, not a code regression
+        orig_finite = hc.check_finite_records
+        hc.check_finite_records = lambda *a: []
+        self.addCleanup(setattr, hc, "check_finite_records", orig_finite)
         rc0, out0 = self.run_main([])
         rc1, out1 = self.run_main(["--profile", "equity_nse"])
         self.assertEqual((rc0, out0), (rc1, out1))      # flag changes nothing

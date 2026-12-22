@@ -32,11 +32,18 @@ def weekly_digest(rows, evolved, born, ledger_state=None):
     retired_now = [n for n in (evolved or [])
                    if con.get(n, {}).get("retired")]
 
-    best = max(live, key=lambda r: r["equity"], default=None)
-    worst = min(live, key=lambda r: r["equity"], default=None)
+    broken = [r["strategy"] for r in live if r["verdict"] == "DATA ERROR"]
+    scored = [r for r in live if r["verdict"] != "DATA ERROR"]
+    best = max(scored, key=lambda r: r["equity"], default=None)
+    worst = min(scored, key=lambda r: r["equity"], default=None)
 
     lines = ["\n--- Weekly digest (plain-English) ---"]
     lines.append(f"  {len(live)} strategies are currently active.")
+
+    if broken:
+        lines.append(f"  {len(broken)} strategy(ies) have a damaged record "
+                      f"and cannot be judged until it is repaired: "
+                      f"{', '.join(broken)}.")
 
     if promotions:
         names = ", ".join(r["strategy"] for r in promotions)

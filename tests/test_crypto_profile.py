@@ -49,6 +49,7 @@ def load_copy(tmp, profile):
             os.environ["FACTORY_PROFILE"] = saved
     state = os.path.join(tmp, "factory_state")
     mod.STATE_DIR = state
+    mod._utcnow = lambda: pd.Timestamp("2030-01-01", tz="UTC")  # panel dates are synthetic
     mod.PARAM_BANK_PATH = os.path.join(state, "parameter_bank.json")
     mod.ADVISOR_STATE_PATH = os.path.join(state, "advisor_state.json")
     mod.MARKET_LOG_PATH = os.path.join(state, "market_log.json")

@@ -597,14 +597,19 @@ def load_state():
     return state
 
 def save_state(s):
-    json.dump(s, open(os.path.join(STATE_DIR, "ledger.json"), "w"), indent=1)
+    save_json(os.path.join(STATE_DIR, "ledger.json"), s)
 
 def load_json(path, default):
     return json.load(open(path)) if os.path.exists(path) else default
 
 def save_json(path, obj):
+    """Write to a temp file, then swap it in: a crash mid-write leaves the
+    previous file intact instead of a truncated one."""
     os.makedirs(STATE_DIR, exist_ok=True)
-    json.dump(obj, open(path, "w"), indent=1)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(obj, fh, indent=1)
+    os.replace(tmp, path)
 
 def load_parameter_bank():
     return load_json(PARAM_BANK_PATH, {"bank": {}})
@@ -615,7 +620,7 @@ def append_market_log(today, px):
     Additive only: one entry per calendar day, keyed by date so a rerun on
     the same day overwrites that day's entry rather than duplicating it."""
     log = load_json(MARKET_LOG_PATH, {})
-    todays_ret = px.pct_change().iloc[-1]
+    todays_ret = px.pct_change().iloc[-1].fillna(0.0)   # NaN is not valid JSON
     log[today] = {
         t: dict(close=round(float(px[t].iloc[-1]), 4),
                 ret=round(float(todays_ret.get(t, 0.0)), 6))
@@ -633,11 +638,31 @@ def load_advisor_state():
 
 LAST_RAW = None   # CE-6-01: the pre-ffill Close panel of the latest pull (archive.py)
 
+def download_closes(period):
+    """Raw Close panel for ALL_TICKERS. Yahoo regularly returns one ticker's
+    column completely empty in an otherwise good batch (KNRCON.NS 2026-12-18,
+    AMBUJACEM.NS 2026-11-20); ask again for just those before giving up."""
+    import yfinance as yf
+    px = yf.download(ALL_TICKERS, period=period, auto_adjust=True,
+                     progress=False)["Close"]
+    for _ in range(2):
+        empty = [t for t in ALL_TICKERS
+                 if t not in px.columns or px[t].isna().all()]
+        if not empty or len(empty) == len(ALL_TICKERS):
+            break
+        print(f"  [warn] no prices for {empty} -- retrying")
+        again = yf.download(empty, period=period, auto_adjust=True,
+                            progress=False)["Close"]
+        if isinstance(again, pd.Series):
+            again = again.to_frame(empty[0])
+        for t in empty:
+            if t in again.columns:
+                px[t] = again[t].reindex(px.index)
+    return px
+
 def fetch_prices():
     global LAST_RAW
-    import yfinance as yf
-    px = yf.download(ALL_TICKERS, period="1y", auto_adjust=True,
-                     progress=False)["Close"]
+    px = download_closes("1y")
     LAST_RAW = px.copy()              # raw, BEFORE dropna/ffill (CE-6-01 archive)
     px = px.dropna(how="all").ffill()
     if not TRADES_WEEKENDS:           # no-op for equity (yfinance has trading days only)
@@ -705,6 +730,52 @@ def kill_switch_active(global_only=False):
 def _kill_notice(text):
     print(f"KILL SWITCH ACTIVE -- {text}; no state changed.")
 
+# ---------------- which sessions are safe to record ----------------
+# GitHub starts the daily run anywhere from 2 to 17 hours late, and Yahoo posts
+# a session's closes piecemeal over the following day or so. update() used to
+# record only the newest row it saw, so in Nov-Dec 2026 six real sessions were
+# never recorded, two were recorded from mid-session prices, and one was
+# recorded after its successor (bug_log.md, sessions-lost-to-late-runs). Now a
+# run records EVERY finished session since the last recorded one, in order, and
+# stops at the first whose prices are not all in yet: the next run resumes there.
+SETTLE_DAYS = 3               # stop waiting for missing prices after this many days
+MAX_BLANK_FRACTION = 0.05     # of non-macro tickers, above which a session waits
+
+def _utcnow():
+    return pd.Timestamp.now(tz="UTC")
+
+def _last_closed_day(now=None):
+    """Newest date whose session is over: NSE closes 15:30 IST (30 min margin
+    for the delayed feed); a weekend-trading market closes with the UTC day."""
+    now = _utcnow() if now is None else now
+    shift = (pd.Timedelta(0) if TRADES_WEEKENDS     # day D ends at D+1 00:00 UTC
+             else pd.Timedelta(hours=5, minutes=30) + pd.Timedelta(hours=8))
+    # 16:00 IST + 8h = midnight, so the shifted date minus one is the last
+    # closed day in both cases.
+    return (now + shift).tz_localize(None).normalize() - pd.Timedelta(days=1)
+
+def _missing_prices(sel, held):
+    """Why session `sel` is not ready to record, or None. Judged on the raw
+    download: after ffill() a missing price looks like an unchanged one."""
+    raw = LAST_RAW
+    if raw is None or sel not in raw.index:
+        return None
+    core = [t for t in raw.columns if t not in MACRO_PROXIES]
+    absent = [t for t in core if raw[t].isna().all()]
+    blank = [t for t in core if pd.isna(raw.at[sel, t])]
+    if absent:
+        return f"no prices at all for {absent[:5]}"
+    if held.intersection(blank):
+        return f"no price yet for held {sorted(held.intersection(blank))[:5]}"
+    if len(blank) > MAX_BLANK_FRACTION * len(core):
+        return f"{len(blank)} of {len(core)} prices not posted yet"
+    return None
+
+def finite_record(s):
+    """False once a contestant's running totals are NaN/inf: no comparison
+    against them means anything, so nothing may be decided or learned."""
+    return all(math.isfinite(s[k]) for k in ("equity", "sum_ret", "sum_sq"))
+
 # ---------------- daily arena ----------------
 def update():
     killed = kill_switch_active()
@@ -712,6 +783,8 @@ def update():
         _kill_notice(killed)
         return
     px = fetch_prices()
+    if px is not None and len(px):
+        px = px[px.index <= _last_closed_day()]    # never record a live session
     if px is None or len(px) < 2:
         # Empty/failed download (data source unreachable, Yahoo outage).
         # Fail loudly and cleanly -- the run goes red so the supervisor sees
@@ -732,11 +805,8 @@ def update():
         print("Arena update SKIPPED: no real (non-phantom) row in the price "
               "panel. Nothing was changed.")
         return
-    sel = real_rows.index[-1]
-    today = str(sel.date())
-    todays_ret = rets.loc[sel]
     state = load_state()
-    reg, con = state["registry"], state["contestants"]
+    con = state["contestants"]
 
     # IDEMPOTENCE GUARD (2026-09-13). `today` is the newest date in the
     # PRICE PANEL, not the calendar date of this run -- so any run made
@@ -753,16 +823,54 @@ def update():
     # Skipping (rather than overwriting) is the conservative choice: the
     # first recording of a day is the one actually observed at the time,
     # and re-running must never be able to rewrite observed history.
-    already = {r[0] for s in con.values() for r in s.get("history", [])}
-    if today in already:
-        print(f"Arena update SKIPPED: {today} is already recorded -- the "
+    # Only dates AFTER the newest recorded one are eligible, so history also
+    # stays in order. A brand-new ledger starts at the newest session.
+    last = max((r[0] for s in con.values() for r in s.get("history", [])),
+               default=None)
+    pending = (real_rows.index[-1:] if last is None else
+               [d for d in real_rows.index if str(d.date()) > last])
+    if len(pending) == 0:
+        print(f"Arena update SKIPPED: {last} is already recorded -- the "
               f"price panel has not produced a new session since the last "
               f"update (weekend run, market holiday, or a re-run on the "
               f"same day). Nothing was changed; this is the idempotence "
               f"guard working, not an error.")
         return
 
-    append_market_log(today, px.loc[:sel])
+    recorded = 0
+    for sel in pending:
+        held = {t for s in con.values() if not s["retired"]
+                for t in s["positions"]}
+        why = _missing_prices(sel, held)
+        if why:
+            age = (_last_closed_day() - sel.normalize()).days
+            if age < SETTLE_DAYS:
+                print(f"Arena update WAITING on {sel.date()}: {why}. Nothing "
+                      f"is lost -- the next run resumes from this session.")
+                break
+            print(f"  [WARNING] {sel.date()}: {why} after {SETTLE_DAYS} days "
+                  f"-- recording it with the prices available")
+        _record_session(state, px.loc[:sel], rets.loc[sel])
+        recorded += 1
+    if recorded:
+        save_state(state)
+
+
+def _record_session(state, px, todays_ret):
+    """Book one finished session into `state` (px ends on that session, so no
+    signal can see past it)."""
+    reg, con = state["registry"], state["contestants"]
+    sel = px.index[-1]
+    today = str(sel.date())
+    # A NaN return means Yahoo never supplied that ticker. One NaN would turn a
+    # contestant's equity into NaN for good, so it counts as unchanged.
+    gone = sorted({t for s in con.values() if not s["retired"]
+                   for t in s["positions"] if pd.isna(todays_ret.get(t, 0.0))})
+    if gone:
+        print(f"  [WARNING] {today}: no return for held {gone}, counted as 0")
+    todays_ret = todays_ret.fillna(0.0)
+
+    append_market_log(today, px)
 
     for name, params in reg.items():
         s = con.setdefault(name, blank_stats())
@@ -823,7 +931,6 @@ def update():
         s["positions"] = targets
         s["history"].append([today, round(net, 6), round(s["equity"], 5)])
         s["history"] = s["history"][-1300:]
-    save_state(state)
     live = sum(1 for c in con.values() if not c["retired"])
     print(f"Arena updated {today}: {live} live contestants "
           f"({sum(1 for c in con.values() if c['retired'])} retired).")
@@ -885,6 +992,14 @@ def already_failed(candidate_params, state=None):
     return False
 
 # ---------------- advisor-informed evolution (paper tier only) ----------
+def bank_key(params):
+    """Parameter-bank bucket within a family. Normally the sector; a macro
+    proxy gets its own bucket, because the best lookback for steel prices says
+    nothing about the best lookback for crude oil."""
+    proxy = params.get("proxy")
+    sector = params.get("sector")
+    return f"{sector}:{proxy}" if proxy in MACRO_PROXIES else sector
+
 def mutate_params(current, advisor_params, weight):
     """Blend a contestant's current numeric hyperparameters toward the
     advisor bank's top pick for its (family, sector) bucket, weighted by
@@ -914,12 +1029,12 @@ def propose_evolutions(rows, reg, con, bank, trust_weight):
         s = con[name]
         if (reg.get(name, {}).get("permanent")
                 or s["rung"] != 0 or s["retired"] or s["evolved_out"]
+                or not finite_record(s)
                 or s["days_on_rung"] < RULES["min_days_on_rung"]
                 or s["trades"] < RULES["min_trades"]):
             continue
         params = reg[name]
-        fn, sector = params["fn"], params.get("sector")
-        picks = bank.get(fn, {}).get(sector)
+        picks = bank.get(params["fn"], {}).get(bank_key(params))
         if not picks:
             continue
         best = picks[0]["params"]
@@ -991,7 +1106,7 @@ def attempt_breeding(reg, con):
     can't explode the population."""
     paper_live = [(n, s) for n, s in con.items()
                   if s["rung"] == 0 and not s["retired"] and not s["evolved_out"]
-                  and not reg.get(n, {}).get("permanent")]
+                  and finite_record(s) and not reg.get(n, {}).get("permanent")]
     paper_live.sort(key=lambda ns: ns[1]["equity"], reverse=True)
     eligible = [n for n, s in paper_live[:BREEDING_TOP_N]
                 if s["equity"] > 1.0 and s["trades"] >= BREEDING_MIN_TRADES
@@ -1043,16 +1158,19 @@ def attempt_breeding(reg, con):
 def update_advisor_trust(con, adv_state):
     """'How much to listen to the advisor' is decided collectively: every
     advisor-evolved lineage child that has finished its own evaluation
-    window is scored against the parent it replaced. If most of them beat
-    their parent's mean return, nudge trust_weight up; otherwise nudge it
-    down. Only scores mechanism="advisor_evolve" lineage -- crossover and
+    window -- or was retired before reaching it, which is a verdict too;
+    counting only survivors would flatter the advisor -- is scored against
+    the parent it replaced. If most of them beat their parent's mean
+    return, nudge trust_weight up; otherwise nudge it down. Only scores mechanism="advisor_evolve" lineage -- crossover and
     spawn_neighbor children don't have a single "parent replaced" to
     compare against, so they're not part of this vote."""
     beat, total = 0, 0
     for s in con.values():
         if (not s["lineage"] or s["lineage"].get("mechanism") != "advisor_evolve"
-                or s["trust_scored"]
-                or s["days_on_rung"] < RULES["min_days_on_rung"]):
+                or s["trust_scored"] or not finite_record(s)
+                or not math.isfinite(s["lineage"]["parent_mean_ret"])
+                or (s["days_on_rung"] < RULES["min_days_on_rung"]
+                    and not s["retired"])):
             continue
         child_mean = s["sum_ret"] / max(s["days_in_market"], 1)
         total += 1
@@ -1239,6 +1357,9 @@ def report():
             # P0-3: the bar to clear, never itself subject to promotion/
             # demotion/retirement/evolution/breeding -- see seed_registry().
             verdict = "BENCHMARK"
+        elif not finite_record(s):
+            # Never "hold": that reads as healthy. See tools/repair_nan_records.py
+            verdict = "DATA ERROR"
         elif dd < R["max_drawdown"]:
             verdict = "DEMOTE"
         elif promotion_check(s, mean, sharpe, bench_map, n_tests, R)[0]:
@@ -1375,9 +1496,11 @@ def _derive_outcome(cmd, text, err):
         return "failed", None, phantom
     if cmd == "report":
         return "reported", None, phantom
-    m = re.search(r"Arena updated (\d{4}-\d{2}-\d{2}):", text)
-    if m:
-        return "recorded", m.group(1), phantom
+    done = re.findall(r"Arena updated (\d{4}-\d{2}-\d{2}):", text)
+    if done:                      # a catch-up run records several; keep the newest
+        return "recorded", done[-1], phantom
+    if "Arena update WAITING" in text:
+        return "waiting", None, phantom
     if "Arena update SKIPPED" in text:
         return "skipped", None, phantom
     return "unknown", None, phantom
