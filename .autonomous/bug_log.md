@@ -10,7 +10,7 @@ live. Format: `STATUS | date found | short id | what broke | fix / next step`.
 
 ## OPEN
 
-- **FIXED ON BRANCH, NOT MERGED | 2026-12-22 | sessions-lost-to-late-runs | HIGH** --
+- **FIXED, MERGED (PR #30) | 2026-12-22 | sessions-lost-to-late-runs | HIGH** --
   `update()` recorded only the newest price row it saw. GitHub starts the 12:45 UTC
   cron 2-17 h late and Yahoo posts closes piecemeal over the next day, so between
   2026-11-06 and 2026-12-14 six real sessions were never recorded (11-06, 11-27,
@@ -20,15 +20,15 @@ live. Format: `STATUS | date found | short id | what broke | fix / next step`.
   next" was wrong: the return was dropped. **Fix:** record every finished session
   since the last recorded one, in order; never one still open; wait up to 3 days
   for missing prices. Replaying the archived downloads at their real run times:
-  old code misses 5 of 28 sessions, new code records 28 of 28 in order. Past gaps
-  are NOT back-filled (owner's call; prices are in `factory_state/archive/pulls`).
-- **FIXED ON BRANCH, NOT MERGED | 2026-12-22 | nan-equity-freezes-contestant | HIGH** --
+  old code misses 5 of 28 sessions, new code records 28 of 28 in order. Past gaps:
+  `tools/replay_sessions.py`, Acceleration Tools > `replay-apply` (needs Het's yes).
+- **FIXED, MERGED (PR #30) | 2026-12-22 | nan-equity-freezes-contestant | HIGH** --
   Yahoo returned one ticker's column empty (AMBUJACEM 11-20, KNRCON 12-18); the
   NaN return made `input_cost_crude_cement` (since 2026-11-19) and
   `event_infra_t20` (since 2026-12-18) NaN for good while report() said "hold".
   **Fix:** retry empty tickers, never book a NaN, verdict DATA ERROR, health_check
-  ERROR. **Still to do after merge:** Acceleration Tools > `repair-nan-apply`.
-- **FIXED ON BRANCH, NOT MERGED | 2026-12-22 | learning-step-gaps | MEDIUM** --
+  ERROR. Both records repaired 2026-12-22 (1ad2d92).
+- **FIXED, MERGED (PR #30) | 2026-12-22 | learning-step-gaps | MEDIUM** --
   (a) mom_nifty100 and input_cost_crude_steel had no training bucket, so could
   never learn; (b) input_cost_crude_cement would have learned from the steel-price
   bucket; (c) advisor children retired before day 126 were never scored, so only
