@@ -14,13 +14,15 @@ on:
           - backfill-apply    # benchmark backfill, WRITES + commits ledger.json
           - repair-nan-dryrun # NaN record repair, DRY RUN, writes nothing
           - repair-nan-apply  # NaN record repair, WRITES + commits ledger.json
+          - replay-dryrun     # fill sessions missed since 2026-11-05, DRY RUN, writes nothing
+          - replay-apply      # same, WRITES + commits ledger.json and market_log.json
           - phantom           # phantom/duplicate day detector (read-only)
 
 # Manual-only. This sandbox cannot reach any market data source (yfinance
 # and FRED both verified blocked 2026-09-13), so anything needing real
 # prices has to run here, where the runner has real network access.
 #
-# Only the two '-apply' choices write anything. The others are read-only and
+# Only the '-apply' choices write anything. The others are read-only and
 # safe to run at any time. 'backfill-apply' commits the modified
 # ledger.json (plus its timestamped backup) back to the branch it runs on,
 # and is deliberately a separate menu choice so it can never be triggered
@@ -88,6 +90,20 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add factory_state
           git diff --staged --quiet || git commit -m "Repair NaN contestant records from stored prices (tools/repair_nan_records.py)"
+          git push
+
+      - name: Replay missed sessions - DRY RUN (writes nothing)
+        if: inputs.tool == 'replay-dryrun'
+        run: python tools/replay_sessions.py --since 2026-11-05
+
+      - name: Replay missed sessions - APPLY (writes ledger.json, market_log.json)
+        if: inputs.tool == 'replay-apply'
+        run: |
+          python tools/replay_sessions.py --since 2026-11-05 --apply
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add factory_state
+          git diff --staged --quiet || git commit -m "Fill sessions missed since 2026-11-05 (tools/replay_sessions.py)"
           git push
 
       - name: Commit backfilled ledger
