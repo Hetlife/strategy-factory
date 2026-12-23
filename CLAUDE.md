@@ -186,6 +186,12 @@ or re-litigate them:
   parameter grid through the same `sig_*` functions `factory.py` runs
   live, scores with 3 heuristics (sharpe/robustness/cost-efficiency),
   writes `factory_state/parameter_bank.json`.
+- `buyback_paper.py` — separate paper test of small-shareholder buyback
+  tenders (Het, 2026-12-23). Frozen rules: `docs/research/Q8_buyback_paper_test.md`.
+  State: `factory_state/buybacks/`, read `REPORT.md` there first. If it lists
+  something under "Needs a person", type the fact from the SEBI filing into
+  `manual_facts.json` as `{"<filing id>": {"acceptance": 45.9, "source": "<url>"}}`;
+  never edit `deals.json`.
 - `dashboard.py` — Streamlit read-only view, fetches from GitHub raw URLs.
   Never a write path.
 - `.github/workflows/factory.yml` — daily update + Sunday report, commits
