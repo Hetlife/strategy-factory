@@ -67,6 +67,11 @@ class BuyRules(unittest.TestCase):
     def test_missing_price_is_retried_not_guessed(self):
         self.assertNotIn("status", self.run_buys({"1": deal(CAL[5])}, price=lambda s, d: None)["1"])
 
+    def test_price_that_cannot_match_the_offer_is_flagged(self):
+        d = self.run_buys({"1": deal(CAL[5])}, price=lambda s, d: 2.4)["1"]
+        self.assertNotIn("status", d)
+        self.assertIn("does not fit", bp.problems(d, CAL[6]))
+
     def test_a_fixed_buy_never_moves(self):
         out = self.run_buys({"1": deal(CAL[5])})
         before = copy.deepcopy(out)
@@ -130,9 +135,21 @@ class Reading(unittest.TestCase):
         self.assertIsNone(bp.most_common(["a", "b"]))
         self.assertEqual(bp.most_common(["a", "b", "a"]), "a")
 
+    def test_document_kinds_from_real_file_names(self):
+        for name, kind in {"Jyothy%20Labs%20Limited-pbpa_p.pdf": "result",
+                           "Transport%20Corporation%20of%20India%20Limited_PB_p.pdf": "result",
+                           "Gandhi%20Special%20Tubes%20Limited%20-%20PBA_p.pdf": "result",
+                           "Global%20Pet%20Industries%20Limited%20post_p.pdf": "result",
+                           "FDC%20Limited%20LOA_p.pdf": "letter",
+                           "Transport%20Corporation%20of%20India%20Limited_LOL_p.pdf": "letter",
+                           "Zee%20Entertainment%20Enterprises%20Limited_LO_p.pdf": "letter",
+                           "Zee%20Entertainment%20Enterprises%20Limited-PA_p.pdf": "announcement",
+                           "Gandhi%20Special%20Tubes%20Limited%20-%20CPA_p.pdf": "announcement"}.items():
+            self.assertEqual(bp.doc_kind("https://x/" + name, ""), kind, name)
+
     def test_letter_of_offer_price_beats_the_announcement(self):
-        d = deal(CAL[5], docs={"http://s/X-LOF_p.pdf": {"offer_price": 240.0},
-                               "http://s/X%20PA_p.pdf": {"offer_price": 215.0}})
+        d = deal(CAL[5], docs={"http://s/X-LOF_p.pdf": {"kind": "letter", "offer_price": 240.0},
+                               "http://s/X%20PA_p.pdf": {"kind": "announcement", "offer_price": 215.0}})
         bp.merge_facts(d)
         self.assertEqual(d["offer_price"], 240.0)
 

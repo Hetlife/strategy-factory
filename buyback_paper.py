@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 
 from factory import (DP_CHARGE_PER_SCRIP, VARIABLE_COST_PER_SIDE,
@@ -96,6 +97,10 @@ def fix_buys(deals, calendar, price):
         close = price(d["symbol"], buy_date) if d.get("symbol") else None
         if close is None:
             continue                    # retried daily, flagged when stale
+        if not d["offer_price"] / 3 < close < d["offer_price"] * 1.3:
+            d["price_mismatch"] = close     # wrong share or misread price: a person decides
+            continue
+        d.pop("price_mismatch", None)
         shares = int(RULES["position_rupees"] // close)
         premium = (d["offer_price"] / close - 1) * 100
         d.update(buy_date=buy_date, buy_price=close, shares=shares,
@@ -324,15 +329,24 @@ def list_filings():
             for day, url, fid, title in rows}
 
 
-def is_result_doc(url):
-    """Post-buyback announcement (PBPA), by SEBI's file naming."""
-    return bool(re.search(r"pbpa|post", url.rsplit("/", 1)[-1], re.I))
+def doc_kind(url, text):
+    """"result", "letter" or "announcement". SEBI's file names are irregular
+    (PBPA, PBA, PB, LOF, LOA, LOL), so the opening words count too."""
+    name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+    opening = re.sub(r"\s+", " ", text[:3000])
+    if (re.search(r"[ _-](pbpa|pba|pb|post)(_p)?\.pdf$", name, re.I)
+            or re.search(r"post[- ]*(offer |buy[- ]?back )+(offer )?public", opening, re.I)):
+        return "result"
+    if (re.search(r"[ _-]lo[a-z]?(_p)?\.pdf$|letter", name, re.I)
+            or re.match(r"\W*\d*\W*letter of offer", opening, re.I)):
+        return "letter"
+    return "announcement"
 
 
-def doc_rank(url):
-    """Letters of offer carry the final price, so they override announcements."""
-    name = url.rsplit("/", 1)[-1].lower()
-    return 1 if re.search(r"lof|letter|[ _\-]lo(?:_p)?\.|%20lo", name) else 0
+def read_document(url, text):
+    kind = doc_kind(url, text)
+    facts = {"acceptance": read_result(text)} if kind == "result" else read_offer(text)
+    return {"kind": kind, **facts}
 
 
 def read_documents(deal):
@@ -344,18 +358,21 @@ def read_documents(deal):
             continue
         try:
             text = pdf_text(fetch(url), ocr=is_result_doc(url))
-        except (OSError, subprocess.SubprocessError) as e:  # one bad PDF must not stop the rest
-            print(f"  could not read {url}: {type(e).__name__}: {e}")
+        except OSError as e:                        # download failed: try again next run
+            print(f"  could not fetch {url}: {e}")
             continue
-        docs[url] = ({"acceptance": read_result(text)} if is_result_doc(url)
-                     else read_offer(text))
+        except subprocess.SubprocessError as e:     # broken file: do not retry forever
+            print(f"  could not read {url}: {e}")
+            text = ""
+        docs[url] = read_document(url, text)
     merge_facts(deal)
 
 
 def merge_facts(deal, manual=None):
     """Documents first, then hand-typed facts. Fixed buys and sales never move."""
-    ordered = sorted(deal.get("docs", {}).items(), key=lambda kv: doc_rank(kv[0]))
-    for _, facts in ordered:
+    # a letter of offer carries the final price, so it overrides announcements
+    for facts in sorted(deal.get("docs", {}).values(),
+                        key=lambda f: f.get("kind") == "letter"):
         for k in FACTS:
             if facts.get(k) is not None and not frozen(deal, k):
                 deal[k] = facts[k]
@@ -411,14 +428,15 @@ class Yahoo:
 
     def find_symbol(self, ids):
         import yfinance as yf
-        options = [ids["nse"] + ".NS"] if "nse" in ids else []
+        options = []
+        # The ISIN identifies the share; a printed symbol can be the US listing.
         if "isin" in ids:
             try:
                 options += [q["symbol"] for q in yf.Search(ids["isin"]).quotes]
             except Exception as e:
                 print(f"  symbol search failed: {type(e).__name__}: {e}")
         if "nse" in ids:
-            options.append(ids["nse"] + ".BO")
+            options += [ids["nse"] + ".NS", ids["nse"] + ".BO"]
         options = [o for o in options if o.endswith((".NS", ".BO"))]
         return next((o for o in options if self.history(o)[0]), None)
 
@@ -431,6 +449,9 @@ def problems(deal, today):
            - dt.datetime.fromisoformat(deal["first_seen"]).date()).days
     if deal.get("split"):
         return "share split during the deal, result needs a hand calculation"
+    if status is None and deal.get("price_mismatch"):
+        return (f"market price {deal['price_mismatch']} does not fit the offer price "
+                f"{deal['offer_price']}, check the symbol and price")
     if status is None and age > 5:
         missing = [k for k in ("symbol", "offer_price", "record_date") if not deal.get(k)]
         return "missing " + ", ".join(missing) if missing else (
