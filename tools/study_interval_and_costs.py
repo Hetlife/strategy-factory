@@ -23,6 +23,9 @@ What is compared, for each live strategy, over advisors.TRAIN_PERIOD:
   weekly/monthly  `real_long`, but acting on the signal only every 5 / 21
                 sessions, averaged over every possible start day
 
+  basket          equal weight in the strategy's own universe, zero cost. Same
+                survivorship flattery, so it is the fair yardstick for picking
+
 Between trades holdings drift; only names entering or leaving are traded.
 Needs market data, so it runs on GitHub Actions (Acceleration Tools workflow,
 choice `interval-study`). Writes nothing.
@@ -101,7 +104,7 @@ def simulate(px, op, targets, capital, variable, dp, every=1, offset=0,
                 v = hold.pop(t)
                 cash += v
                 traded += abs(v)
-                sells += 1
+                sells += v > 0          # buying back a short is not a sale
             new = [t for t in tgt if t not in hold]
             for t in new:
                 v = tgt[t] * nav
@@ -112,7 +115,9 @@ def simulate(px, op, targets, capital, variable, dp, every=1, offset=0,
                 hold[t] = v
                 cash -= v
                 traded += abs(v)
-            cash -= traded * variable + sells * dp / capital
+            # As in the engine, the book is costed as if it always held
+            # `capital`, so the fixed fee stays the same share of it.
+            cash -= traded * variable + nav * sells * dp / capital
             turnover += traded / nav
             last = dict(tgt)
         hold = {t: v * (1 + intraday[i].get(t, 0.0)) for t, v in hold.items()}
@@ -154,11 +159,13 @@ def main():
     state = factory.load_state()
     live = [k for k, p in state["registry"].items() if not p.get("permanent")
             and not state["contestants"].get(k, {}).get("retired")]
-    fmt = "{:<24}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>7}{:>7}{:>6}{:>7}"
+    fmt = "{:<24}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>7}{:>6}{:>7}{:>7}"
     print("\nCAGR at Rs 25,000 (rung 1). turn = NAV traded per year, both sides."
-          "\nt = t-stat of daily `real_long` minus " + ETF)
+          "\nt = t-stat of daily `real_long` minus " + ETF +
+          "; t_mth = monthly variant minus basket")
     print(fmt.format("strategy", "engine", "e_gross", "o_gross", "o_cost",
-                     "real", "r_long", "weekly", "month", "turn", "in%", "t"))
+                     "real", "r_long", "weekly", "month", "basket", "turn",
+                     "in%", "t", "t_mth"))
     p = lambda x: f"{x:+.1%}"
     sizes = []
     for name in sorted(live):
@@ -169,19 +176,24 @@ def main():
         def rotated(every, capital):
             runs = [simulate(px, op, tg, capital, real, dp, every, o, True)
                     for o in range(every)]
-            return sum(stats(r[0])["cagr"] for r in runs) / every
+            return (sum(stats(r[0])["cagr"] for r in runs) / every,
+                    [sum(d) / every for d in zip(*(r[0] for r in runs))])
+        basket = (px[factory.UNIVERSE[params["sector"]]].pct_change()
+                  .iloc[WARMUP:].mean(axis=1).fillna(0.0).tolist())
+        month, month_days = rotated(21, cap)
         rl, turn, inv = simulate(px, op, tg, cap, real, dp, long_only=True)
         print(fmt.format(
             name, c(engine(px, tg)), c(engine(px, tg, cost=False)),
             c(simulate(px, op, tg, cap, 0, 0)[0]),
             c(simulate(px, op, tg, cap, var, dp)[0]),
             c(simulate(px, op, tg, cap, real, dp)[0]),
-            c(rl), p(rotated(5, cap)), p(rotated(21, cap)),
+            c(rl), p(rotated(5, cap)[0]), p(month), c(basket),
             f"{turn / n * 252:.0f}x", f"{inv / n:.0%}",
-            f"{tstat(rl, bench[ETF]):.1f}"), flush=True)
+            f"{tstat(rl, bench[ETF]):.1f}",
+            f"{tstat(month_days, basket):.1f}"), flush=True)
         if params["fn"] == "momentum":
             sizes.append((name, [
-                (k, [p(rotated(k, s)) for s in factory.LADDER[1:]])
+                (k, [p(rotated(k, s)[0]) for s in factory.LADDER[1:]])
                 for k in (1, 5, 21)]))
     print("\nMOMENTUM, `real_long`, CAGR by capital "
           + str(factory.LADDER[1:]))
