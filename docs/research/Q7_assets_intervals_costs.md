@@ -1,8 +1,8 @@
 # Q7: Are we testing the right assets, at the right interval, with every cost counted?
 
 **Asked by Het 2026-12-23. Answer: mostly no.** Daily trading is too frequent
-for these costs, 18 of the 19 live strategies trail simply holding a Nifty ETF,
-and the ledger leaves out two real costs and books shorts nobody could hold.
+for these costs, all 19 live strategies trail simply holding a Nifty ETF at the
+daily schedule they run on, and the ledger leaves out two real costs and books shorts nobody could hold.
 
 Reproduce: Acceleration Tools workflow, choice `interval-study`
 (`tools/study_interval_and_costs.py`; figures below are from run 51271167365).
@@ -58,7 +58,7 @@ or monthly checks do not test that idea.)
   `event_steel_t40` and `t50` are the same record: Tata Steel's only moves over
   4% (+5.8% on 2 Nov, -8.4% on 23 Nov) were also over 5%. Not a bug, but two
   slots for one result.
-- 18 of 19 live strategies sit in three small groups of 4 to 7 stocks. Each slot
+- 18 of 19 live strategies sit in four small groups of 4 to 7 stocks. Each slot
   also raises the bar every other strategy must clear (Q5).
 - Gold, government bonds and cash are absent: `shield_nse` is built but disabled.
 
