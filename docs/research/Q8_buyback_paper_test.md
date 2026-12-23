@@ -39,11 +39,24 @@ generous the price, the more people tender. The frozen guess is
 ## Evidence so far: a look back, not proof
 `tools/diagnose_buyback_tender.py`, real Yahoo closes, 29 deals of 2026: mean
 +2.96% net per deal at Rs 50,000, +2.16% over the Nifty, 22 of 29 positive,
-worst -8.63%. The list came from a third-party site and misses some deals
-that SEBI lists, so treat the average as uncertain. The same site shows 2024 at only about
-+1.2% before costs over 28 deals.
+worst -8.63%. The list came from a third-party site and misses some
+deals that SEBI lists, so treat the average as uncertain. The same site shows
+2024 at only about +1.2% before costs over 28 deals.
+
+Rehearsal, 2026-12-23: the tracker's own code on SEBI's newest 25 filings, as if
+started 2026-06-01 and as if each filing was seen on its SEBI listing date. It
+found the share, dates and price for 22 without help (VRL's close date, and
+two filings with no letter of offer or no price, need a person). Acceptance was
+in SEBI's documents for only 6 deals; 14 were filled in from the third-party
+site. Result: 14 finished deals, 11 positive, +2.42% after tax against +1.97%
+for the Nifty. These are mostly the same 2026 deals as above, not new evidence.
 
 ## Known limits
+- SEBI's page often never gets the result notice, so expect to type the
+  acceptance figure by hand for about half the deals (`manual_facts.json`, with
+  its source). The report lists which ones.
+- The buy is booked once the letter of offer is read, or a week after the record
+  date without one, because scanned announcements can misread a date.
 - Yahoo closes stand in for a real fill, and dividends in between are ignored.
 - Which shares are accepted is rounded down to whole shares.
 - Rs 2 lakh per person per buyback is a hard ceiling, so this cannot grow

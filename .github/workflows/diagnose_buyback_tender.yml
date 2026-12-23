@@ -1,14 +1,8 @@
 name: Strategy Factory - Diagnose Buyback Tender
 
-# Read-only diagnostic, no schedule, no commits. The push trigger exists so it
-# can run from its own branch; it only fires when these two files change there.
+# Read-only diagnostic, no schedule, no commits. Run by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-mdkvvu']
-    paths:
-      - 'tools/diagnose_buyback_tender.py'
-      - '.github/workflows/diagnose_buyback_tender.yml'
 
 permissions:
   contents: read
