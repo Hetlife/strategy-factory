@@ -14,6 +14,7 @@ offer filings and Yahoo closes, writes only factory_state/buybacks/:
 USAGE: python buyback_paper.py update
 """
 import datetime as dt
+import http.client
 import json
 import math
 import os
@@ -275,13 +276,14 @@ def read_result(text):
 
 # ---------------- network ----------------
 def fetch(url):
-    for attempt in range(3):
+    """SEBI's server often drops large files half way, hence the retries."""
+    for attempt in range(6):
         try:
             req = urllib.request.Request(url, headers=AGENT)
             return urllib.request.urlopen(req, timeout=40).read()
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             error = e
-            time.sleep(3 * (attempt + 1))
+            time.sleep(2 * (attempt + 1))
     raise OSError(f"{url}: {error}")
 
 
@@ -290,12 +292,9 @@ def readable(text, pages):
     return len(re.findall(r"\b(?:the|of|shares|equity)\b", text, re.I)) >= 20 * min(pages, 3)
 
 
-def pdf_text(data, ocr):
-    """Embedded text where it is usable, else OCR if allowed, else "".
-
-    OCR of a newspaper page takes minutes, so it is kept for result notices.
-    An unreadable announcement is repeated by the letter of offer days later.
-    """
+def pdf_text(data):
+    """Embedded text where it is usable, else OCR of the first three pages,
+    which hold the dates, the price and (in a result notice) the table."""
     with tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "in.pdf")
         with open(pdf, "wb") as fh:
@@ -304,13 +303,11 @@ def pdf_text(data, ocr):
                               capture_output=True).stdout.decode("utf8", "replace")
         if readable(text, text.count("\f")):
             return text
-        if not ocr:
-            return ""
         subprocess.run(["pdftoppm", "-r", "200", "-gray", "-l", "3", pdf,
                         os.path.join(tmp, "p")], check=True, timeout=180)
         pages = sorted(f for f in os.listdir(tmp) if f.startswith("p"))
         return "\n".join(subprocess.run(
-            ["tesseract", os.path.join(tmp, f), "-"], check=True, timeout=300,
+            ["tesseract", os.path.join(tmp, f), "-"], check=True, timeout=240,
             capture_output=True).stdout.decode("utf8", "replace") for f in pages)
 
 
