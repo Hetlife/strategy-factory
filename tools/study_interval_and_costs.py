@@ -159,7 +159,7 @@ def main():
     state = factory.load_state()
     live = [k for k, p in state["registry"].items() if not p.get("permanent")
             and not state["contestants"].get(k, {}).get("retired")]
-    fmt = "{:<24}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>7}{:>6}{:>7}{:>7}"
+    fmt = "{:<24}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>8}{:>7}{:>6}{:>7}{:>7}"
     print("\nCAGR at Rs 25,000 (rung 1). turn = NAV traded per year, both sides."
           "\nt = t-stat of daily `real_long` minus " + ETF +
           "; t_mth = monthly variant minus basket")
