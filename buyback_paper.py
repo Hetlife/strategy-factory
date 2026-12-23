@@ -290,8 +290,12 @@ def readable(text, pages):
     return len(re.findall(r"\b(?:the|of|shares|equity)\b", text, re.I)) >= 20 * min(pages, 3)
 
 
-def pdf_text(data):
-    """Embedded text where it is usable, otherwise OCR of the first pages."""
+def pdf_text(data, ocr):
+    """Embedded text where it is usable, else OCR if allowed, else "".
+
+    OCR of a newspaper page takes minutes, so it is kept for result notices.
+    An unreadable announcement is repeated by the letter of offer days later.
+    """
     with tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "in.pdf")
         with open(pdf, "wb") as fh:
@@ -300,7 +304,9 @@ def pdf_text(data):
                               capture_output=True).stdout.decode("utf8", "replace")
         if readable(text, text.count("\f")):
             return text
-        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-l", "6", pdf,
+        if not ocr:
+            return ""
+        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-l", "3", pdf,
                         os.path.join(tmp, "p")], check=True, timeout=180)
         pages = sorted(f for f in os.listdir(tmp) if f.startswith("p"))
         return "\n".join(subprocess.run(
@@ -340,7 +346,7 @@ def read_documents(deal):
         if url in docs:
             continue
         try:
-            text = pdf_text(fetch(url))
+            text = pdf_text(fetch(url), ocr=is_result_doc(url))
         except (OSError, subprocess.SubprocessError) as e:  # one bad PDF must not stop the rest
             print(f"  could not read {url}: {type(e).__name__}: {e}")
             continue

@@ -13,7 +13,7 @@ for fid,(u,c,l) in F.items():
 print(len(jobs),"pdfs")
 def go(j):
     fid,c,l,u=j; t0=time.time()
-    try: t=b.pdf_text(b.fetch(u))
+    try: t=b.pdf_text(b.fetch(u),b.is_result_doc(u))
     except Exception as e: return j,None,f"{type(e).__name__} {e}"[:200],time.time()-t0
     open(f"out/{fid}__{u.split('/')[-1].replace('%20','-')}.txt","w").write(f"{c}|{l}|{u}\n{t}")
     return j,(b.read_result(t) if b.is_result_doc(u) else b.read_offer(t)),len(t),time.time()-t0

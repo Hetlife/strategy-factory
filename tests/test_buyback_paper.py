@@ -72,7 +72,6 @@ class BuyRules(unittest.TestCase):
         before = copy.deepcopy(out)
         self.run_buys(out, price=lambda s, d: 50.0)
         bp.merge_facts(out["1"], {"record_date": CAL[9]})
-        out["1"].pop("ids")
         self.assertEqual(out, before)
 
 
