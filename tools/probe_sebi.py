@@ -18,3 +18,4 @@ for i in range(1,len(cal)+1):            # one simulated daily run per session
     b.fix_buys(deals,cal[:i],m.price); b.fix_sales(deals,cal[:i],m.price,m.index)
 for f,d in deals.items(): print("DEAL",f,{k:v for k,v in d.items() if k not in("docs","url")})
 print("\n".join("RPT "+x for x in b.report(deals,"2026-12-23")[0].splitlines()))
+# run 2

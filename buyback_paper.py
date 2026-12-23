@@ -367,7 +367,7 @@ def read_documents(deal):
         if url in docs:
             continue
         try:
-            text = pdf_text(fetch(url), ocr=is_result_doc(url))
+            text = pdf_text(fetch(url))
         except OSError as e:                        # download failed: try again next run
             print(f"  could not fetch {url}: {e}")
             continue

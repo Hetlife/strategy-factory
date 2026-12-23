@@ -1,9 +1,14 @@
 """Buyback paper test: the arithmetic and the no-hindsight rules, on made-up deals."""
+import contextlib
 import copy
 import datetime as dt
+import io
+import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import buyback_paper as bp
@@ -169,6 +174,52 @@ class Reading(unittest.TestCase):
                                "http://s/X%20PA_p.pdf": {"kind": "announcement", "offer_price": 215.0}})
         bp.merge_facts(d)
         self.assertEqual(d["offer_price"], 240.0)
+
+
+class WholeRun(unittest.TestCase):
+    """update() from an empty folder to a finished deal, with a fake SEBI and Yahoo."""
+
+    def test_two_runs_take_a_deal_from_filing_to_result(self):
+        letter = ("LETTER OF OFFER as on the Record Date i.e. Monday, January 4, 2027. at a price of "
+                  "₹ 120/- per Equity Share. Buyback Closing Date Wednesday, January 13, 2027. ISIN INE668F01031")
+        result = "POST BUYBACK PUBLIC ANNOUNCEMENT " + Reading.TABLES["Jyothy Labs"][0]
+        site = {"page": ["https://s/X-LOF_p.pdf"]}
+        texts = {b"https://s/X-LOF_p.pdf": letter, b"https://s/X-PBPA_p.pdf": result}
+        market = mock.Mock()
+        market.price.side_effect = lambda s, day: 95.0 if day > "2027-01-10" else 100.0
+        market.index.return_value = 100.0
+        market.history.return_value = ({}, [])
+        market.find_symbol.return_value = "X.NS"
+        fetch = lambda url: (" ".join(f'"{u}"' for u in site["page"]).encode()
+                             if url == "page" else url.encode())
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(bp, DIR=tmp, fetch=fetch, pdf_text=texts.__getitem__,
+                                    Yahoo=lambda: market, kill_switch_active=lambda **k: None,
+                                    list_filings=lambda: {"7": ("page", "X Ltd", "2026-12-24")}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            os.makedirs(tmp, exist_ok=True)
+            market.calendar.return_value = CAL[:3]          # filing just seen
+            bp.update()
+            deals = bp.load("deals.json")
+            self.assertNotIn("status", deals["7"])
+            deals["7"]["first_seen"] = "2026-12-28T03:00:00+00:00"
+            with open(os.path.join(tmp, "deals.json"), "w") as fh:
+                json.dump(deals, fh)
+            site["page"].append("https://s/X-PBPA_p.pdf")
+            market.calendar.return_value = CAL
+            bp.update()
+            done = bp.load("deals.json")["7"]
+            with open(os.path.join(tmp, "REPORT.md")) as fh:
+                self.assertIn("TOO EARLY: 1 of 25", fh.read())
+        self.assertEqual((done["status"], done["buy_date"], done["sell_date"], done["acceptance"]),
+                         ("taken", "2027-01-01", "2027-01-20", 45.91))
+        self.assertEqual(done["result"]["accepted"], 229)
+
+    def test_kill_switch_stops_everything(self):
+        with mock.patch.multiple(bp, kill_switch_active=lambda **k: "stop",
+                                 Yahoo=mock.Mock(side_effect=AssertionError)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            bp.update()
 
 
 if __name__ == "__main__":
