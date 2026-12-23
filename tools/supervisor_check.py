@@ -16,7 +16,7 @@ Two things it checks:
      supervisor that cries wolf on expected, self-healing states trains
      everyone to ignore it.
   2. Checks whether the daily factory.yml pipeline has actually gone
-     stale (no ledger update in >3 days) -- the one thing worth a real
+     stale (no ledger update in >3 weekdays) -- the one thing worth a real
      red X: the automation quietly stopped.
 
 Exit code 0 = nothing worth a human's attention. Exit code 1 = something
@@ -65,13 +65,17 @@ def check_pipeline_staleness(ledger_path, ledger_data=None):
         return [("warning", "ledger.json exists but no contestant has any "
                  "trading history yet.")]
     last = max(dates)
-    days_stale = (datetime.datetime.now(datetime.timezone.utc).date()
-                  - datetime.date(*map(int, last.split("-")))).days
+    # Weekdays, not calendar days: Thursday's session is still the newest one
+    # all Monday (Friday's prices post late), which is 4 calendar days.
+    day, today = (datetime.date(*map(int, last.split("-"))),
+                  datetime.datetime.now(datetime.timezone.utc).date())
+    days_stale = sum((day + datetime.timedelta(days=i)).weekday() < 5
+                     for i in range(1, (today - day).days + 1))
     if days_stale > STALE_DAYS_THRESHOLD:
-        return [("error", f"last trading update was {last}, {days_stale} days "
-                 f"ago -- more than a long weekend. The daily factory.yml run "
+        return [("error", f"last trading update was {last}, {days_stale} weekdays "
+                 f"ago. The daily factory.yml run "
                  f"may have stopped firing.")]
-    return [("info", f"last trading update {last} ({days_stale}d ago) -- fine.")]
+    return [("info", f"last trading update {last} ({days_stale} weekdays ago) -- fine.")]
 
 
 def main():
