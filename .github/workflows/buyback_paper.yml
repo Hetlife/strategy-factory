@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: 'requirements.txt'
       - name: Install dependencies
         run: |
-          pip install yfinance pandas numpy pypdf fonttools
+          pip install yfinance pandas numpy
           sudo apt-get install -y -q tesseract-ocr poppler-utils
       - name: Update the paper test
         run: python buyback_paper.py update

@@ -14,7 +14,6 @@ offer filings and Yahoo closes, writes only factory_state/buybacks/:
 USAGE: python buyback_paper.py update
 """
 import datetime as dt
-import io
 import json
 import math
 import os
@@ -292,21 +291,21 @@ def readable(text, pages):
 
 
 def pdf_text(data):
-    from pypdf import PdfReader
-    reader = PdfReader(io.BytesIO(data))
-    text = "\n".join((p.extract_text() or "") for p in reader.pages)
-    if readable(text, len(reader.pages)):
-        return text
+    """Embedded text where it is usable, otherwise OCR of the first pages."""
     with tempfile.TemporaryDirectory() as tmp:
-        with open(os.path.join(tmp, "in.pdf"), "wb") as fh:
+        pdf = os.path.join(tmp, "in.pdf")
+        with open(pdf, "wb") as fh:
             fh.write(data)
-        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-l", "6",
-                        os.path.join(tmp, "in.pdf"), os.path.join(tmp, "p")],
-                       check=True, timeout=180)
+        text = subprocess.run(["pdftotext", pdf, "-"], check=True, timeout=120,
+                              capture_output=True).stdout.decode("utf8", "replace")
+        if readable(text, text.count("\f")):
+            return text
+        subprocess.run(["pdftoppm", "-r", "200", "-gray", "-l", "6", pdf,
+                        os.path.join(tmp, "p")], check=True, timeout=180)
         pages = sorted(f for f in os.listdir(tmp) if f.startswith("p"))
         return "\n".join(subprocess.run(
             ["tesseract", os.path.join(tmp, f), "-"], check=True, timeout=300,
-            capture_output=True, text=True).stdout for f in pages)
+            capture_output=True).stdout.decode("utf8", "replace") for f in pages)
 
 
 def list_filings():
@@ -342,7 +341,7 @@ def read_documents(deal):
             continue
         try:
             text = pdf_text(fetch(url))
-        except Exception as e:      # one broken PDF must not stop the other deals
+        except (OSError, subprocess.SubprocessError) as e:  # one bad PDF must not stop the rest
             print(f"  could not read {url}: {type(e).__name__}: {e}")
             continue
         docs[url] = ({"acceptance": read_result(text)} if is_result_doc(url)
