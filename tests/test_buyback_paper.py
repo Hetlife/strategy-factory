@@ -69,6 +69,17 @@ class BuyRules(unittest.TestCase):
         self.run_buys(out)
         self.assertEqual((out["a"]["status"], out["b"]["status"]), ("no_free_slot", "taken"))
 
+    def test_waits_a_week_for_the_letter_of_offer(self):
+        d = deal(CAL[5], docs={"u": {"kind": "announcement"}})
+        self.run_buys({"a": d}, CAL[:7])
+        self.assertNotIn("status", d)
+        d["docs"]["v"] = {"kind": "letter"}
+        self.run_buys({"a": d}, CAL[:7])
+        self.assertEqual(d["status"], "taken")
+        alone = deal(CAL[5], docs={"u": {"kind": "announcement"}})
+        self.run_buys({"a": alone}, CAL)
+        self.assertEqual(alone["buy_date"], CAL[4])
+
     def test_missing_price_is_retried_not_guessed(self):
         self.assertNotIn("status", self.run_buys({"1": deal(CAL[5])}, price=lambda s, d: None)["1"])
 
@@ -152,6 +163,14 @@ class Reading(unittest.TestCase):
     def test_a_misread_digit_gives_no_answer(self):
         text = self.TABLES["Jyothy Labs"][0]
         self.assertIsNone(bp.read_result(text.replace("23,02,851", "28,02,851")))
+
+    def test_company_names_match_only_the_same_company(self):
+        same = bp.same_company
+        self.assertTrue(same("Zee Entertainment Enterprises Limited", "ZEE ENTERTAINMENT EN"))
+        self.assertTrue(same("Wipro Limited", "WIPRO LTD"))
+        self.assertFalse(same("Global Education Limited", "Global Pet Industries Limited"))
+        self.assertFalse(same("Zee Entertainment Enterprises Limited", "ZEE"))
+        self.assertFalse(same("Wipro Limited", None))
 
     def test_conflicting_facts_are_left_blank(self):
         self.assertIsNone(bp.most_common(["a", "b"]))

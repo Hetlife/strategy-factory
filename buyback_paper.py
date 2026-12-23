@@ -46,6 +46,7 @@ LISTING = ("https://www.sebi.gov.in/sebiweb/home/HomeAction.do"
            "?doListing=yes&sid=3&ssid=22&smid=17")
 AGENT = {"User-Agent": "strategy-factory-research/1.0"}
 FACTS = ("symbol", "offer_price", "record_date", "close_date", "acceptance")
+LETTER_WAIT_DAYS = 7    # past the record date, then the announcement alone will do
 STALE_DAYS = 45     # a fact still missing this long after first sight is flagged
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -81,6 +82,13 @@ def fix_buys(deals, calendar, price):
         if d.get("status") or not (d.get("record_date") and d.get("offer_price")):
             continue
         if not calendar or calendar[-1] < d["record_date"]:
+            continue
+        # Scanned announcements can misread a date and the letter corrects it.
+        # Waiting costs nothing: the buy is booked at that day's close anyway.
+        waited = (dt.date.fromisoformat(calendar[-1])
+                  - dt.date.fromisoformat(d["record_date"])).days
+        if waited < LETTER_WAIT_DAYS and not any(
+                f.get("kind") == "letter" for f in d.get("docs", {}).values()):
             continue
         due.append((session_before(calendar, d["record_date"]), fid))
     for buy_date, fid in sorted(due, key=lambda x: (x[0] or "", x[1])):
@@ -288,6 +296,13 @@ def read_result(text):
     return None
 
 
+def same_company(name, listed_name):
+    """Yahoo cuts long names short, so a long enough beginning also counts."""
+    a, b = (re.sub(r"[^a-z0-9]", "", re.sub(r"\b(limited|ltd)\b", "", x.lower()))
+            for x in (name, listed_name or ""))
+    return bool(b) and (a == b or (len(b) >= 10 and a.startswith(b)))
+
+
 # ---------------- network ----------------
 def fetch(url):
     """SEBI's server often drops large files half way, hence the retries."""
@@ -436,19 +451,33 @@ class Yahoo:
         """Two sources, because Yahoo sometimes drops a day from one of them."""
         return sorted(set(self.history("^NSEI")[0]) | set(self.history("NIFTYBEES.NS")[0]))
 
-    def find_symbol(self, ids):
+    def search(self, words):
         import yfinance as yf
-        options = []
-        # The ISIN identifies the share; a printed symbol can be the US listing.
+        try:
+            return yf.Search(words).quotes
+        except Exception as e:
+            print(f"  symbol search failed: {type(e).__name__}: {e}")
+            return []
+
+    def find_symbol(self, ids, company):
+        """ISIN first, as it identifies the share. A printed symbol can be the US
+        listing, so it comes after an exact match on the company's name."""
+        def usable(options):
+            options = [o for o in options if o.endswith((".NS", ".BO"))]
+            options.sort(key=lambda o: o.endswith(".BO"))       # NSE first
+            return next((o for o in options if self.history(o)[0]), None)
+
+        found = None
         if "isin" in ids:
-            try:
-                options += [q["symbol"] for q in yf.Search(ids["isin"]).quotes]
-            except Exception as e:
-                print(f"  symbol search failed: {type(e).__name__}: {e}")
-        if "nse" in ids:
-            options += [ids["nse"] + ".NS", ids["nse"] + ".BO"]
-        options = [o for o in options if o.endswith((".NS", ".BO"))]
-        return next((o for o in options if self.history(o)[0]), None)
+            found = usable([q["symbol"] for q in self.search(ids["isin"])])
+        if not found:
+            words = re.sub(r"\W+", " ", re.sub(r"(?i)\b(limited|ltd)\b", "", company)).strip()
+            found = usable([q["symbol"] for q in self.search(words)
+                            if any(same_company(company, q.get(k))
+                                   for k in ("longname", "shortname"))])
+        if not found and "nse" in ids:
+            found = usable([ids["nse"] + ".NS", ids["nse"] + ".BO"])
+        return found
 
 
 # ---------------- the daily run ----------------
@@ -541,8 +570,8 @@ def update():
         except OSError as e:
             print(f"  {d['company']}: {e}")
         merge_facts(d, manual.get(fid))
-        if not d.get("symbol") and d.get("ids"):
-            d["symbol"] = market.find_symbol(d["ids"])
+        if not d.get("symbol"):
+            d["symbol"] = market.find_symbol(d.get("ids", {}), d["company"])
         if d.get("buy_date") and d.get("symbol"):
             d["split"] = any(x > d["buy_date"] and x <= (d.get("sell_date") or x)
                              for x in market.history(d["symbol"])[1])
