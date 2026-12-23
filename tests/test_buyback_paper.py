@@ -125,11 +125,28 @@ class Verdict(unittest.TestCase):
 
 
 class Reading(unittest.TestCase):
-    def test_result_row_must_agree_with_its_own_response_figure(self):
-        good = "Reserved Category for Small Shareholders 21,60,000 19,967 54,63,037 2.53 21,60,000"
-        misread = good.replace("54,63,037", "84,63,037")
-        self.assertEqual(bp.read_result(good), 39.54)
-        self.assertIsNone(bp.read_result(misread))
+    # Real table text from SEBI filings, in the order the PDFs give it.
+    TABLES = {
+        "Jyothy Labs": ("Response (%) Reserved category for Small Shareholders 10,57,175 23,02,851 217.83% "
+                        "50,67,825 4,26,08,291 840.76% 61,25,000 4,49,11,142 733.24%", 45.91),
+        "TCI": ("Reserved Category for Small Shareholders Total Equity Shares Validly Tendered Response (%) "
+                "234,375 6,276 358,736 153.06% General 1,328,125 1,076 2,569,654 193.48% "
+                "Total 1,562,500 7,352 2,928,390 187.42%", 65.33),
+        "Gandhi": ("Reserved Category for Small Shareholders General Category Total 1,30,215 235 7,37,885 38 "
+                   "8,68,100 273 Total No. of Equity Shares validly Tendered 16,520 15,52,595 15,69,115 "
+                   "% Response 12.69% 210.41% 180.75%", 100.0),
+        "Shardul": ("reserved in the Buy-back No. of Valid Bids 28,80,000 341 5,70,411* 19.81 1,63,20,000 27 "
+                    "2,68,51,885 164.53 Reserved Category for Small Shareholders General Category "
+                    "Total 1,92,00,000 370 2,74,22,296 184.34", 100.0),
+    }
+
+    def test_reads_real_tables(self):
+        for name, (text, want) in self.TABLES.items():
+            self.assertEqual(bp.read_result(text), want, name)
+
+    def test_a_misread_digit_gives_no_answer(self):
+        text = self.TABLES["Jyothy Labs"][0]
+        self.assertIsNone(bp.read_result(text.replace("23,02,851", "28,02,851")))
 
     def test_conflicting_facts_are_left_blank(self):
         self.assertIsNone(bp.most_common(["a", "b"]))

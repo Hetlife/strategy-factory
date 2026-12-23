@@ -232,15 +232,17 @@ def find_all(patterns, text):
 
 def read_offer(text):
     """Facts from a public announcement or letter of offer."""
-    t = re.sub(r"\s+", " ", text)
+    # Later pages repeat old buybacks' prices and blank forms, so stop early.
+    t = re.sub(r"\s+", " ", text)[:60_000]
     out = {}
     out["record_date"] = most_common([to_iso(x) for x in find_all([
         r"record date[\"”']?\)?\s*,?\s*(?:being|is|as|i\.?\s?e\.?|:|-)?\s*,?\s*" + DATE,
         DATE + r"\s*,?\s*(?:as|being|is|\()?\s*(?:the|as the)?\s*[\"“']?record date",
     ], t)])
     out["close_date"] = most_common([to_iso(x) for x in find_all([
-        r"buy\s?-?\s?back clos(?:ing date|es on|es)\s*(?:i\.?\s?e\.?|is|:)?\s*,?\s*" + DATE,
-        r"clos(?:ed|es|ing) on\s*" + DATE,
+        r"buy\s?-?\s?back (?:window )?clos(?:ing date|es on|es)\W{0,3}"
+        r"(?:i\.?\s?e\.?|is|was|:)?\s*,?\s*" + DATE,
+        r"clos(?:ed|es|ing) (?:on|of (?:the )?buy\s?-?\s?back)\s*" + DATE,
     ], t)])
     out["offer_price"] = most_common([number(x) for x in find_all([
         r"price of\s*" + MONEY + r"[^.;]{0,90}?per\s+(?:fully paid[- ]up\s+)?equity share",
@@ -258,24 +260,31 @@ def read_offer(text):
 def read_result(text):
     """Small-holder acceptance % from the post-buyback announcement, or None.
 
-    Row: reserved | valid bids | shares tendered | response | shares accepted.
-    The response column repeats tendered/reserved, so a misread digit in either
-    number is caught instead of trusted.
+    The table has a small, a general and a total row, but PDF text can come out
+    in any order. So look for shares reserved (a + b = c) and shares tendered
+    (x + y = z) whose ratios match the printed response figures. A misread
+    digit breaks a sum and gives None instead of a wrong number.
     """
     t = re.sub(r"\s+", " ", text)
-    row = re.search(r"small shareholders?\b[^0-9]{0,60}((?:[\d,.]+\s*%?\s*(?:times)?[ |]+){4,7}[\d,.]*)",
-                    t, re.I)
-    if not row:
-        return None
-    nums = [number(x) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", row.group(1))]
-    for i, tendered in enumerate(nums[1:], 1):
-        for response in nums[i + 1:i + 3]:
-            for times in (response, response / 100):
-                if nums[0] > 0 and times > 0 and abs(tendered / nums[0] / times - 1) < 0.01:
-                    after = [n for n in nums[i + 1:] if n != response]
-                    accepted = after[0] if after else min(nums[0], tendered)
-                    if 0 < accepted <= tendered:
-                        return round(accepted / tendered * 100, 2)
+    for mention in re.finditer(r"small shareholders?", t, re.I):
+        window = t[max(0, mention.start() - 300):mention.end() + 900]
+        found = re.findall(r"\d[\d,]*(?:\.\d+)?", window)
+        responses = {number(x) for x in found if "." in x}
+        counts = [n for n in (number(x) for x in found if "." not in x) if n >= 100][:60]
+        sums = [(a, b, a + b) for i, a in enumerate(counts) for b in counts[i + 1:]
+                if a + b in counts]
+        for reserved in sums:
+            for tendered in sums:
+                if reserved == tendered:
+                    continue
+                ratios = [x / r for x, r in zip(tendered, reserved)]
+                match = max(sum(any(abs(q * scale - p) <= 0.0101 for p in responses)
+                                for q in ratios) for scale in (1, 100))
+                if match >= 2:
+                    small, general, total = tendered
+                    # shares one group leaves unused go to the other group
+                    room = max(reserved[0], reserved[2] - general)
+                    return round(min(1.0, room / small) * 100, 2)
     return None
 
 
@@ -312,7 +321,8 @@ def pdf_text(data):
                         os.path.join(tmp, "p")], check=True, timeout=180)
         pages = sorted(f for f in os.listdir(tmp) if f.startswith("p"))
         return "\n".join(subprocess.run(
-            ["tesseract", os.path.join(tmp, f), "-"], check=True, timeout=240,
+            ["tesseract", os.path.join(tmp, f), "-"], check=True, timeout=400,
+            env={**os.environ, "OMP_THREAD_LIMIT": "1"},    # faster than its default
             capture_output=True).stdout.decode("utf8", "replace") for f in pages)
 
 
