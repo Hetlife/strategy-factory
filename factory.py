@@ -706,11 +706,37 @@ def download_closes(period):
                 px[t] = again[t].reindex(px.index)
     return px
 
+def fill_index_from_archive(raw):
+    """Fill blank index closes from our own archived pulls. Yahoo sometimes
+    withdraws a close it served earlier (^NSEI 2026-12-22, for over a day). Only
+    for an index ("^..."): its level is never re-based, whereas an archived
+    STOCK close would be wrong after a split or dividend. Only values pulled
+    after the 15:30 IST close count."""
+    if (raw is None or not BENCHMARK.startswith("^") or BENCHMARK not in raw.columns):
+        return raw
+    raw, stored = raw.copy(), {}
+    blank = {str(d.date()): d for d in raw.index[raw[BENCHMARK].isna()]}
+    for month in {d[:7] for d in blank}:
+        path = os.path.join(STATE_DIR, "archive", "pulls", month + ".csv")
+        if os.path.exists(path):
+            rows = pd.read_csv(path)
+            rows = rows[(rows["ticker"] == BENCHMARK) & rows["close"].notna()]
+            for d, close, seen in zip(rows["panel_date"], rows["close"],
+                                      rows["first_seen_utc"]):
+                if d in blank and seen >= d + "T10:30":
+                    stored[d] = close
+    for d, close in stored.items():
+        raw.at[blank[d], BENCHMARK] = close
+    if stored:
+        print(f"  [info] {BENCHMARK} blank on Yahoo for {sorted(stored)}, "
+              f"using the close stored earlier")
+    return raw
+
 def fetch_prices():
     global LAST_RAW
     px = download_closes("1y")
     LAST_RAW = px.copy()              # raw, BEFORE dropna/ffill (CE-6-01 archive)
-    px = px.dropna(how="all").ffill()
+    px = fill_index_from_archive(px).dropna(how="all").ffill()
     if not TRADES_WEEKENDS:           # no-op for equity (yfinance has trading days only)
         px = px[px.index.weekday < 5]
     return px
@@ -800,10 +826,12 @@ def _last_closed_day(now=None):
     # closed day in both cases.
     return (now + shift).tz_localize(None).normalize() - pd.Timedelta(days=1)
 
-def _missing_prices(sel, held):
+def _missing_prices(raw, sel, held, prev=None):
     """Why session `sel` is not ready to record, or None. Judged on the raw
-    download: after ffill() a missing price looks like an unchanged one."""
-    raw = LAST_RAW
+    download: after ffill() a missing price looks like an unchanged one.
+    `prev` is the session recorded before it: if a held ticker's close there
+    has since gone blank, sel's return would span both days and count prev's
+    move twice."""
     if raw is None or sel not in raw.index:
         return None
     core = [t for t in raw.columns if t not in MACRO_PROXIES]
@@ -813,6 +841,10 @@ def _missing_prices(sel, held):
         return f"no prices at all for {absent[:5]}"
     if held.intersection(blank):
         return f"no price yet for held {sorted(held.intersection(blank))[:5]}"
+    if prev in raw.index:
+        gone = sorted(t for t in held.intersection(core) if pd.isna(raw.at[prev, t]))
+        if gone:
+            return f"{prev.date()} close withdrawn for held {gone[:5]}"
     if len(blank) > MAX_BLANK_FRACTION * len(core):
         return f"{len(blank)} of {len(core)} prices not posted yet"
     return None
@@ -884,10 +916,12 @@ def update():
         return
 
     recorded = 0
+    raw = fill_index_from_archive(LAST_RAW)
+    prev = pd.Timestamp(last) if last else None
     for sel in pending:
         held = {t for s in con.values() if not s["retired"]
                 for t in s["positions"]}
-        why = _missing_prices(sel, held)
+        why = _missing_prices(raw, sel, held, prev)
         if why:
             age = (_last_closed_day() - sel.normalize()).days
             if age < SETTLE_DAYS:
@@ -897,6 +931,7 @@ def update():
             print(f"  [WARNING] {sel.date()}: {why} after {SETTLE_DAYS} days "
                   f"-- recording it with the prices available")
         _record_session(state, px.loc[:sel], rets.loc[sel])
+        prev = sel
         recorded += 1
     if recorded:
         save_state(state)

@@ -114,6 +114,33 @@ class CatchUp(Base):
             self.assertTrue(self.f.finite_record(s), name)
         self.assertNotIn("NaN", open(self.f.MARKET_LOG_PATH).read())
 
+    def test_withdrawn_close_is_not_counted_twice(self):
+        self.run_update(self.panel.iloc[:H + 1])
+        self.run_update(self.panel.iloc[:H + 2])
+        raw = self.panel.iloc[:H + 3].copy()
+        raw.loc[raw.index[H + 1], self.f.BENCHMARK] = np.nan   # already recorded
+        out = self.run_update(raw)
+        self.assertIn("withdrawn", out)
+        self.assertNotIn(self.day(H + 2), self.dates())
+
+    def test_index_close_is_restored_from_the_archive(self):
+        b, d = self.f.BENCHMARK, self.panel.index[H + 1]
+        raw = self.panel.iloc[:H + 3].copy()
+        raw.loc[d, [b, self.nse[0]]] = np.nan
+        os.makedirs("factory_state/archive/pulls")
+        path = f"factory_state/archive/pulls/{self.day(H + 1)[:7]}.csv"
+
+        def fill(hour):
+            with open(path, "w") as fh:
+                fh.write("panel_date,ticker,close,first_seen_utc,pull_id\n")
+                for t in (b, self.nse[0]):
+                    fh.write(f"{self.day(H + 1)},{t},123.5,{self.day(H + 1)}T{hour}:00Z,1\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                return self.f.fill_index_from_archive(raw)
+        self.assertEqual(fill("12:40").at[d, b], 123.5)
+        self.assertTrue(np.isnan(fill("12:40").at[d, self.nse[0]]))   # stocks never
+        self.assertTrue(np.isnan(fill("06:07").at[d, b]))             # mid-session
+
     def test_download_retries_only_the_empty_ticker(self):
         calls, bad = [], self.nse[0]
 
