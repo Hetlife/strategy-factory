@@ -17,6 +17,7 @@ on:
           - replay-dryrun     # fill sessions missed since 2026-11-05, DRY RUN, writes nothing
           - replay-apply      # same, WRITES + commits ledger.json and market_log.json
           - phantom           # phantom/duplicate day detector (read-only)
+          - interval-study    # trading interval and cost study (read-only)
 
 # Manual-only. This sandbox cannot reach any market data source (yfinance
 # and FRED both verified blocked 2026-09-13), so anything needing real
@@ -69,6 +70,10 @@ jobs:
       - name: Phantom / duplicate day detector (read-only)
         if: inputs.tool == 'phantom'
         run: python tools/detect_phantom_days.py
+
+      - name: Trading interval and cost study (read-only)
+        if: inputs.tool == 'interval-study'
+        run: python tools/study_interval_and_costs.py
 
       - name: Benchmark backfill - DRY RUN (writes nothing)
         if: inputs.tool == 'backfill-dryrun'
