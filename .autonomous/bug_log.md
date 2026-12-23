@@ -82,7 +82,7 @@ live. Format: `STATUS | date found | short id | what broke | fix / next step`.
   `fetch_prices()` ffills, so the trigger needs a ticker with NO data in the window
   -- plausible, not demonstrated. Do not act on an UNVERIFIED row.
 
-- **OPEN | 2026-10-11 | event-drift-books-short-positions | HIGH (rule collision, paper only)** --
+- **CLOSED 2026-12-23 by retiring the 12 strategies (Het's choice; takes effect on merge). Overnight cash shorts confirmed not possible for retail, see Q7** | found 2026-10-11 | event-drift-books-short-positions | HIGH (rule collision, paper only)** --
   `sig_event_drift` (factory.py, `d = float(np.sign(hit.iloc[-1]))`) returns
   NEGATIVE weights whenever the sector leader falls past its threshold, and
   `update()` books the resulting short basket. Found by the 2026-10-11 audit

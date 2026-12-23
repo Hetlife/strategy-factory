@@ -83,7 +83,12 @@ One five-year window, mostly rising. Survivorship flatters every row. Slippage
 is assumed. The monthly column averages all 21 possible start days. Yahoo opens
 were used as published.
 
-## Recommendation (needs Het; nothing applied)
+## Recommendation
+
+**Het chose this on 2026-12-23** ("Retire 18, add the monthly test"). Built as
+`mom_nifty100_monthly`, see `docs/capital_engine/hypotheses/A2_monthly_momentum.md`.
+One change: it books at the next session's close, not the next open.
+
 
 1. Retire the 18 strategies other than `mom_nifty100_lb90`.
 2. Add a monthly Nifty 100 momentum strategy under a new name, booked at the

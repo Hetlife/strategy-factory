@@ -97,6 +97,12 @@ def _load_factory_copy(tmp):
     return mod
 
 
+def keep_retired_running(f):
+    """Undo the 18 retirements of 2026-12-23 in the test copy: those strategies
+    are what exercises the event, input-cost and sector-momentum code."""
+    f.RETIRED_BY_OWNER = {"monsoon_cement": f.RETIRED_BY_OWNER["monsoon_cement"]}
+
+
 class GoldenMaster(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -107,6 +113,7 @@ class GoldenMaster(unittest.TestCase):
         os.chdir(cls._tmp)
         os.makedirs("factory_state")
         cls.f = f = _load_factory_copy(cls._tmp)
+        keep_retired_running(f)
         # agents/ is read-only advisory (never writes the ledger); block it so
         # report() takes its non-fatal ImportError path and nothing outside the
         # temp dir can be reached.

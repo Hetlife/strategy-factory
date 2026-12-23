@@ -79,6 +79,15 @@ def replay(start, current, raw, reports, src, work):
             shutil.copy(os.path.join(src, name), work)
     with state_dir(work):
         factory.save_state(start)
+        # Strategies retired or added since would be retired or added back at
+        # --since, erasing real history or inventing it.
+        with contextlib.redirect_stdout(io.StringIO()):
+            then = factory.load_state()
+        changed = [n for n, c in then["contestants"].items()
+                   if c["retired"] != start["contestants"].get(n, c)["retired"]
+                   or n not in start["contestants"]]
+        if changed:
+            raise ValueError(f"strategies retired or added since: {changed}")
         events = [(str(d.date()), 0, d) for d in days] + \
                  [(t[:10], 1, None) for t in reports if since < t[:10]]
         for _, is_report, day in sorted(events, key=lambda e: e[:2]):
