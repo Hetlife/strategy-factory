@@ -111,7 +111,9 @@ def main():
     state = factory.load_state()
     reg, con = state["registry"], state["contestants"]
     live = {n: p for n, p in reg.items()
-            if not p.get("permanent") and not con.get(n, {}).get("retired")}
+            if not p.get("permanent") and not con.get(n, {}).get("retired")
+            # advisors.backtest() trades daily; this one trades monthly
+            and p["fn"] != "momentum_monthly"}
     n_tests = len(live)
 
     print(f"Validating {n_tests} live strategies against "

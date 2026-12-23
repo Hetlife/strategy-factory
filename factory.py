@@ -119,6 +119,20 @@ RETIRED_BY_OWNER = {
                        "and 0 live trades; the IMD rainfall CSV was never "
                        "sourced, so sig_monsoon could never fire."),
 }
+_Q7 = ("2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at "
+       "realistic costs, it trailed simply holding a Nifty ETF "
+       "(docs/research/Q7_assets_intervals_costs.md)")
+RETIRED_BY_OWNER.update({name: _Q7 for name in (
+    "input_cost_lag", "input_cost_crude_cement", "input_cost_crude_steel",
+    "mom_cement_lb40", "mom_cement_lb60", "mom_pipes_tiles_lb60",
+)})
+RETIRED_BY_OWNER.update({name: _Q7 + "; it also relied on overnight short "
+                         "sales a retail investor cannot hold" for name in (
+    "event_cement_t17", "event_cement_t30", "event_cement_t40",
+    "event_cement_t50", "event_infra_t20", "event_infra_t30",
+    "event_infra_t40", "event_infra_t50", "event_steel_t22",
+    "event_steel_t30", "event_steel_t40", "event_steel_t50",
+)})
 
 LADDER = [0, 25_000, 50_000, 100_000, 200_000]    # rupees per rung (0 = paper)
                                    # Raised 2026-08-25 (Het, fresh explicit
@@ -283,6 +297,31 @@ def sig_momentum(px, p):
     k = max(1, int(len(names) * p["top_frac"]))
     return {t: 1.0 / k for t in mom.nlargest(k).index}
 
+def sig_momentum_monthly(px, p):
+    """A2 (docs/capital_engine/hypotheses/A2_monthly_momentum.md): the same
+    ranking as sig_momentum, on prices up to the PREVIOUS session, because the
+    order is booked at this session's close. The engine itself books at the
+    close its signal was computed from, which nobody can do."""
+    return sig_momentum(px.iloc[:-1], p)
+
+def momentum_monthly_next(cur, todays_ret, target, new_month):
+    """State-aware step for "momentum_monthly". Pure. Returns
+    (new_positions, held), like fixed_weight_next(). Holdings drift with
+    prices. On the first session of a month, names that left `target` are sold
+    and the proceeds split equally between the names that joined it; names in
+    both are left alone, so they cost nothing."""
+    if not cur:
+        return dict(target), {}
+    grown = {t: w * (1.0 + float(todays_ret.get(t, 0.0))) for t, w in cur.items()}
+    tot = sum(grown.values())
+    held = {t: g / tot for t, g in grown.items()} if tot > 0 else dict(cur)
+    joined = [t for t in target if t not in held]
+    if not new_month or not joined:      # top-k: none joined means none left
+        return dict(held), held
+    kept = {t: w for t, w in held.items() if t in target}
+    free = 1.0 - sum(kept.values())
+    return {**kept, **{t: free / len(joined) for t in joined}}, held
+
 def sig_input_cost(px, p):
     c = px[p["proxy"]].iloc[-p["lb"]:]
     if c.iloc[-1] / c.iloc[0] - 1 < p["drop"]:
@@ -412,6 +451,7 @@ def sig_cash(px, p):
     return {}
 
 IMPLS = {"event_drift": sig_event_drift, "momentum": sig_momentum,
+         "momentum_monthly": sig_momentum_monthly,
          "input_cost": sig_input_cost, "monsoon": sig_monsoon,
          "benchmark": sig_benchmark, "fixed_weight": sig_fixed_weight,
          "trend_long_flat": sig_trend_long_flat, "cash": sig_cash}
@@ -483,6 +523,12 @@ def seed_registry():
     # per-generation grid search.
     reg["mom_nifty100_lb90"] = dict(
         fn="momentum", sector="nifty100", lookback=90, top_frac=0.10)
+    # 2026-12-23 (Het: "Retire 18, add the monthly test"). Same ranking as
+    # mom_nifty100_lb90, traded monthly at a price a person could get, plus
+    # slippage. Hypothesis and kill rule: hypotheses/A2_monthly_momentum.md.
+    reg["mom_nifty100_monthly"] = dict(
+        fn="momentum_monthly", sector="nifty100", lookback=90, top_frac=0.10,
+        slippage=0.001)
     reg["input_cost_lag"] = dict(fn="input_cost", sector="cement",
                                  proxy="TATASTEEL.NS", lb=20, drop=-0.05)
     # 2026-08-26 (Het): crude oil as an energy-cost proxy. Reuses the same
@@ -894,6 +940,13 @@ def _record_session(state, px, todays_ret):
                 pd.Timestamp(today).weekday() == params.get("rebalance_weekday", 4),
                 cash=BENCHMARK)
 
+        if params["fn"] == "momentum_monthly":
+            # Month taken from the last RECORDED session, not the last panel
+            # row: a holiday row on the 1st must not swallow the trade.
+            new_month = bool(s["history"]) and s["history"][-1][0][:7] != today[:7]
+            targets, s["positions"] = momentum_monthly_next(
+                s["positions"], todays_ret, targets, new_month)
+
         # CE-3-03 (B1 s3): trend positions change ONLY on the rebalance
         # weekday; other days hold what the contestant already holds.
         if (params["fn"] == "trend_long_flat"
@@ -906,6 +959,7 @@ def _record_session(state, px, todays_ret):
                             if targets.get(t, 0) < s["positions"].get(t, 0) - 1e-9)
         effective_capital = LADDER[max(s["rung"], 1)]
         net = day_ret - round_trip_cost(turn, tickers_sold, effective_capital)
+        net -= turn * params.get("slippage", 0.0)    # per side; A2 only
         s["equity"] *= (1 + net)
         s["peak"] = max(s["peak"], s["equity"])
         s["days_on_rung"] += 1

@@ -22,7 +22,7 @@ sys.path.insert(0, ROOT)
 from synthetic_panel import make_panel  # noqa: E402
 from test_golden_master import (  # noqa: E402
     _load_factory_copy, fingerprint_lines, GOLDEN, SHOCKS,
-    N_HISTORY, N_CYCLES, SEED, _read)
+    N_HISTORY, N_CYCLES, SEED, _read, keep_retired_running)
 
 NOTICE = "KILL SWITCH ACTIVE -- "
 
@@ -77,6 +77,7 @@ class KillSwitchBase(unittest.TestCase):
 
 class NoKillFile(KillSwitchBase):
     def test_golden_scenario_identical_without_kill_file(self):
+        keep_retired_running(self.f)
         self.assertIsNone(self.f.kill_switch_active())
         outs = [self.cycle(i) for i in range(N_CYCLES)]
         outs.append(self.call(self.f.report))

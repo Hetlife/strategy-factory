@@ -131,6 +131,10 @@ class HealthCheckProfileTest(unittest.TestCase):
         orig_finite = hc.check_finite_records
         hc.check_finite_records = lambda *a: []
         self.addCleanup(setattr, hc, "check_finite_records", orig_finite)
+        # nor is a strategy this very change adds: it joins on the next live run
+        orig_drift = hc.check_registry_drift
+        hc.check_registry_drift = lambda *a, **k: []
+        self.addCleanup(setattr, hc, "check_registry_drift", orig_drift)
         rc0, out0 = self.run_main([])
         rc1, out1 = self.run_main(["--profile", "equity_nse"])
         self.assertEqual((rc0, out0), (rc1, out1))      # flag changes nothing
@@ -138,6 +142,10 @@ class HealthCheckProfileTest(unittest.TestCase):
         self.assertNotIn("[WARNING]", out0)
         self.assertNotIn("[ERROR]", out0)
         self.assertIn("phantom day(s)", out0)           # the existing info line
+
+    def test_strategy_missing_from_the_ledger_is_a_warning(self):
+        res = hc.check_registry_drift(ledger_data=ledger(["2026-09-01"]))
+        self.assertIn("warning", [lvl for lvl, _ in res])
 
     def test_unknown_profile_exits_2(self):
         rc, out = self.run_main(["--profile", "no_such_profile"])
