@@ -171,7 +171,7 @@ def main(argv=None):
     if not matches:
         print(f"No ledger version in git ends on {args.since}.")
         return 1
-    raw = factory.download_closes("1y")
+    raw = factory.fill_index_from_archive(factory.download_closes("1y"))
     raw = raw[raw.index <= factory._last_closed_day()]
     with tempfile.TemporaryDirectory() as work:
         try:

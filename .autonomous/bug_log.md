@@ -10,6 +10,12 @@ live. Format: `STATUS | date found | short id | what broke | fix / next step`.
 
 ## OPEN
 
+- **FIXED ON BRANCH, NOT MERGED | 2026-12-23 | withdrawn-close-double-counts | HIGH** --
+  Yahoo blanked ^NSEI's 2026-12-22 close after we had recorded it. The next
+  session's return would then have spanned both days, counting 12-22 twice for
+  the benchmark. **Fix:** a session waits if a held ticker's previous close was
+  withdrawn, and a blank index close is restored from our own archived pull.
+
 - **FIXED, MERGED (PR #30) | 2026-12-22 | sessions-lost-to-late-runs | HIGH** --
   `update()` recorded only the newest price row it saw. GitHub starts the 12:45 UTC
   cron 2-17 h late and Yahoo posts closes piecemeal over the next day, so between
