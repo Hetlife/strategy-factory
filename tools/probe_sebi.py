@@ -19,3 +19,4 @@ def go(j):
     return j,(b.read_result(t) if b.is_result_doc(u) else b.read_offer(t)),len(t),time.time()-t0
 with ThreadPoolExecutor(4) as ex:
     for j,r,n,s in ex.map(go,jobs): print("RES",j[1],j[2],j[3].split("/")[-1],r,n,round(s),flush=True)
+# poppler
