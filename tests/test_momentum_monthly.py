@@ -70,18 +70,5 @@ class MonthlyMomentum(unittest.TestCase):
                          {"nifty_benchmark", "mom_nifty100_lb90", NAME})
 
 
-class ReplayGuard(unittest.TestCase):
-    def test_replay_refuses_across_a_change_of_strategies(self):
-        px = make_panel(list(f.ALL_TICKERS), H, 5, 7, benchmark=f.BENCHMARK)
-        with tempfile.TemporaryDirectory() as tmp:
-            with R.state_dir(tmp), contextlib.redirect_stdout(io.StringIO()):
-                old = f.load_state()
-            del old["registry"][NAME], old["contestants"][NAME]
-            old["contestants"]["event_steel_t30"]["retired"] = False
-            with tempfile.TemporaryDirectory() as work, \
-                    self.assertRaisesRegex(ValueError, "retired or added since"):
-                R.replay(old, old, px, [], tmp, work)
-
-
 if __name__ == "__main__":
     unittest.main()

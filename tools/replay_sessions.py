@@ -59,6 +59,20 @@ def state_dir(path):
             setattr(factory, k, v)
 
 
+@contextlib.contextmanager
+def strategies_as_of(ledger):
+    """Stop load_state() applying today's retirements and new strategies to an
+    old ledger: that would erase real history, or invent it."""
+    seed, retired = factory.seed_registry_for_profile, factory.RETIRED_BY_OWNER
+    factory.seed_registry_for_profile = lambda: {
+        n: p for n, p in seed().items() if n in ledger["registry"]}
+    factory.RETIRED_BY_OWNER = {}
+    try:
+        yield
+    finally:
+        factory.seed_registry_for_profile, factory.RETIRED_BY_OWNER = seed, retired
+
+
 def replay(start, current, raw, reports, src, work):
     """Replayed ledger. `raw` is the unfilled price panel; `src` holds the live
     state files; everything is written under `work`."""
@@ -77,17 +91,13 @@ def replay(start, current, raw, reports, src, work):
     for name in FILES[1:]:
         if os.path.exists(os.path.join(src, name)):
             shutil.copy(os.path.join(src, name), work)
-    with state_dir(work):
+    # Het's own retirements since then: retired after their last recorded day
+    left = {n: (c["history"][-1][0] if c["history"] else since, c["retired_reason"])
+            for n, c in current["contestants"].items()
+            if str(c.get("retired_reason", "")).startswith("owner decision")
+            and n in start["contestants"] and not start["contestants"][n]["retired"]}
+    with state_dir(work), strategies_as_of(start):
         factory.save_state(start)
-        # Strategies retired or added since would be retired or added back at
-        # --since, erasing real history or inventing it.
-        with contextlib.redirect_stdout(io.StringIO()):
-            then = factory.load_state()
-        changed = [n for n, c in then["contestants"].items()
-                   if c["retired"] != start["contestants"].get(n, c)["retired"]
-                   or n not in start["contestants"]]
-        if changed:
-            raise ValueError(f"strategies retired or added since: {changed}")
         events = [(str(d.date()), 0, d) for d in days] + \
                  [(t[:10], 1, None) for t in reports if since < t[:10]]
         for _, is_report, day in sorted(events, key=lambda e: e[:2]):
@@ -96,9 +106,17 @@ def replay(start, current, raw, reports, src, work):
                     factory.report()
                 else:
                     state = factory.load_state()
+                    for name, (last, reason) in left.items():
+                        if str(day.date()) > last and not state["contestants"][name]["retired"]:
+                            state["contestants"][name].update(retired=True, retired_reason=reason)
                     factory._record_session(state, px.loc[:day], rets.loc[day])
                     factory.save_state(state)
         new = factory.load_state()
+        for name, (_, reason) in left.items():
+            new["contestants"][name].update(retired=True, retired_reason=reason)
+        for name in current["registry"].keys() - start["registry"].keys():
+            new["registry"][name] = current["registry"][name]
+            new["contestants"][name] = current["contestants"][name]
         log = factory.load_json(factory.MARKET_LOG_PATH, {})
         factory.save_json(factory.MARKET_LOG_PATH, dict(sorted(log.items())))
 
