@@ -175,6 +175,13 @@
    "sector": "nifty100",
    "lookback": 90,
    "top_frac": 0.1
+  },
+  "mom_nifty100_monthly": {
+   "fn": "momentum_monthly",
+   "sector": "nifty100",
+   "lookback": 90,
+   "top_frac": 0.1,
+   "slippage": 0.001
   }
  },
  "contestants": {
@@ -189,7 +196,7 @@
    "sum_ret": 0.028727364509018232,
    "sum_sq": 0.0007531527591137198,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -789,7 +796,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_cement_t40": {
    "rung": 0,
@@ -802,7 +810,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -1402,7 +1410,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_cement_t50": {
    "rung": 0,
@@ -1415,7 +1424,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -2015,7 +2024,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_infra_t30": {
    "rung": 0,
@@ -2028,7 +2038,7 @@
    "sum_ret": 0.0014837725353240502,
    "sum_sq": 0.0028091840503800254,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -2628,7 +2638,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_infra_t40": {
    "rung": 0,
@@ -2641,7 +2652,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -3241,7 +3252,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_infra_t50": {
    "rung": 0,
@@ -3254,7 +3266,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -3854,7 +3866,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_steel_t30": {
    "rung": 0,
@@ -3867,7 +3880,7 @@
    "sum_ret": 0.017686884489537202,
    "sum_sq": 0.0009718401567888197,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -4467,7 +4480,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_steel_t40": {
    "rung": 0,
@@ -4480,7 +4494,7 @@
    "sum_ret": 0.03512861026160116,
    "sum_sq": 0.0007178810921801211,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -5080,7 +5094,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_steel_t50": {
    "rung": 0,
@@ -5093,7 +5108,7 @@
    "sum_ret": 0.03512861026160116,
    "sum_sq": 0.0007178810921801211,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-07-13",
@@ -5693,7 +5708,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "mom_cement_lb40": {
    "rung": 0,
@@ -5709,7 +5725,7 @@
    "sum_ret": -0.05153651731968665,
    "sum_sq": 0.012467360515273323,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-09-07",
@@ -6074,7 +6090,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "mom_cement_lb60": {
    "rung": 0,
@@ -6090,7 +6107,7 @@
    "sum_ret": -0.1067304316711468,
    "sum_sq": 0.014607911165084364,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-09-07",
@@ -6455,7 +6472,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "mom_cement_lb90": {
    "rung": 0,
@@ -7296,7 +7314,7 @@
    "sum_ret": -0.07035036730369386,
    "sum_sq": 0.014380656232731088,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-09-14",
@@ -7631,7 +7649,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "mom_pipes_tiles_lb90": {
    "rung": 0,
@@ -7839,7 +7858,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-12-21",
@@ -7854,7 +7873,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "monsoon_cement": {
    "rung": 0,
@@ -8226,7 +8246,7 @@
    "sum_ret": -0.015868345491269507,
    "sum_sq": 0.005351994072016914,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-08-26",
@@ -8641,7 +8661,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "input_cost_crude_steel": {
    "rung": 0,
@@ -8654,7 +8675,7 @@
    "sum_ret": 0.0,
    "sum_sq": 0.0,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-12-21",
@@ -8669,20 +8690,21 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md)"
   },
   "nifty_benchmark": {
    "rung": 0,
-   "days_on_rung": 82,
-   "equity": 1.0446659292200213,
+   "days_on_rung": 83,
+   "equity": 1.0471601765297014,
    "peak": 1.0727812964210086,
    "positions": {
     "^NSEI": 1.0
    },
    "trades": 1,
-   "days_in_market": 111,
-   "sum_ret": 0.051037678354542315,
-   "sum_sq": 0.006520353916688958,
+   "days_in_market": 112,
+   "sum_ret": 0.05342528116603851,
+   "sum_sq": 0.006526054563874423,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -9245,6 +9267,11 @@
      "2026-12-22",
      -0.003808,
      1.04467
+    ],
+    [
+     "2026-12-23",
+     0.002388,
+     1.04716
     ]
    ],
    "lineage": null,
@@ -9269,7 +9296,7 @@
    "sum_ret": -0.017271789176803262,
    "sum_sq": 0.003922597718219723,
    "paper_failures": 1,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-11-02",
@@ -9449,7 +9476,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_infra_t20": {
    "rung": 0,
@@ -9462,7 +9490,7 @@
    "sum_ret": 0.03513577425442725,
    "sum_sq": 0.005867569532639667,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-08-28",
@@ -9867,7 +9895,8 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "event_steel_t22": {
    "rung": 0,
@@ -9880,7 +9909,7 @@
    "sum_ret": -0.03301953707796845,
    "sum_sq": 0.006589680304239062,
    "paper_failures": 0,
-   "retired": false,
+   "retired": true,
    "history": [
     [
      "2026-08-28",
@@ -10285,29 +10314,30 @@
    ],
    "lineage": null,
    "evolved_out": false,
-   "trust_scored": false
+   "trust_scored": false,
+   "retired_reason": "owner decision: 2026-12-23 Het chose 'Retire 18, add the monthly test': over 5 years, at realistic costs, it trailed simply holding a Nifty ETF (docs/research/Q7_assets_intervals_costs.md); it also relied on overnight short sales a retail investor cannot hold"
   },
   "mom_nifty100_lb90": {
    "rung": 0,
-   "days_on_rung": 79,
-   "equity": 0.932506827928075,
+   "days_on_rung": 80,
+   "equity": 0.9328676271507501,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1,
+    "BOSCHLTD.NS": 0.1,
     "KOTAKBANK.NS": 0.1,
     "ETERNAL.NS": 0.1,
+    "PNB.NS": 0.1,
+    "BANKBARODA.NS": 0.1,
     "INDHOTEL.NS": 0.1,
     "ZYDUSLIFE.NS": 0.1,
-    "PNB.NS": 0.1,
-    "TECHM.NS": 0.1,
     "HDFCBANK.NS": 0.1,
-    "BANKBARODA.NS": 0.1,
-    "DLF.NS": 0.1
+    "TECHM.NS": 0.1
    },
-   "trades": 61,
-   "days_in_market": 78,
-   "sum_ret": -0.04265665824467812,
-   "sum_sq": 0.007939836988322041,
+   "trades": 62,
+   "days_in_market": 79,
+   "sum_ret": -0.04226974502123631,
+   "sum_sq": 0.007939986690164515,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -10705,6 +10735,45 @@
      "2026-12-22",
      -0.000539,
      0.93251
+    ],
+    [
+     "2026-12-23",
+     0.000387,
+     0.93287
+    ]
+   ],
+   "lineage": null,
+   "evolved_out": false,
+   "trust_scored": false
+  },
+  "mom_nifty100_monthly": {
+   "rung": 0,
+   "days_on_rung": 1,
+   "equity": 0.99789,
+   "peak": 1.0,
+   "positions": {
+    "DIVISLAB.NS": 0.1,
+    "KOTAKBANK.NS": 0.1,
+    "ETERNAL.NS": 0.1,
+    "INDHOTEL.NS": 0.1,
+    "ZYDUSLIFE.NS": 0.1,
+    "PNB.NS": 0.1,
+    "TECHM.NS": 0.1,
+    "HDFCBANK.NS": 0.1,
+    "BANKBARODA.NS": 0.1,
+    "DLF.NS": 0.1
+   },
+   "trades": 1,
+   "days_in_market": 1,
+   "sum_ret": -0.00211,
+   "sum_sq": 4.452099999999999e-06,
+   "paper_failures": 0,
+   "retired": false,
+   "history": [
+    [
+     "2026-12-23",
+     -0.00211,
+     0.99789
     ]
    ],
    "lineage": null,
