@@ -4,11 +4,16 @@ on:
   workflow_dispatch:
 
   schedule:
-    # Every 15 minutes. Detection-only, no commits -- pure health_check.py
-    # logic, no Claude session, no extra cost (GitHub Actions free minutes).
-    # GitHub may delay/skip runs on a cron this frequent during high load;
-    # that's a GitHub-side limitation, not something this workflow controls.
-    - cron: "*/15 * * * *"
+    # Every 6 hours. Detection-only, no commits -- pure health_check.py
+    # logic, no Claude session. The data changes once per weekday, and a
+    # private repo pays for each run out of a monthly minutes allowance:
+    # every 15 minutes would be about 2,900 a month against about 2,000 on
+    # GitHub Free. In December 2026 GitHub was only starting the 15-minute
+    # schedule about 3 times a day anyway.
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
 
 concurrency:
   group: strategy-factory-supervisor
@@ -21,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main   # the only branch the daily run commits ledger.json to
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,12 +47,11 @@ jobs:
 
       - name: Run supervisor check (one health_check per enabled profile)
         # CE-1-04: loop over every enabled asset-class profile (all, no
-        # filter) and run health_check.py for each. --live: read each
-        # profile's ledger from main, not the local checkout. ledger.json
-        # is only ever committed to main, so a branch checkout looks
-        # days-stale and would raise a FALSE "daily run stopped" alarm
-        # (caught 2026-08-29). Every profile runs even if an earlier one
-        # fails, then the job fails if any did. Detection only, no commits.
+        # filter) and run health_check.py for each. It reads the checkout
+        # above, which is always main, so the ledger is current. Not --live:
+        # that downloads without signing in, which fails on a private repo.
+        # Every profile runs even if an earlier one fails, then the job
+        # fails if any did. Detection only, no commits.
         run: |
           PROFILES=$(python tools/list_enabled_profiles.py)
           echo "enabled profiles: $PROFILES"
@@ -57,7 +63,7 @@ jobs:
           FAILED=0
           for P in $LIST; do
             echo "::group::health_check --profile $P"
-            python tools/health_check.py --profile "$P" --live || FAILED=1
+            python tools/health_check.py --profile "$P" || FAILED=1
             echo "::endgroup::"
           done
           exit $FAILED
