@@ -10325,7 +10325,7 @@
   "mom_nifty100_lb90": {
    "rung": 0,
    "days_on_rung": 81,
-   "equity": 0.9148656754962269,
+   "equity": 0.9136763501180818,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1,
@@ -10759,7 +10759,7 @@
   "mom_nifty100_monthly": {
    "rung": 0,
    "days_on_rung": 2,
-   "equity": 0.9894438914819349,
+   "equity": 0.9881576144230084,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1011823136448121,
