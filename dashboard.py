@@ -3,6 +3,7 @@ import pandas as pd
 import requests
 import plotly.graph_objects as go
 import time
+import json
 import os
 import sys
 from datetime import datetime, timezone
@@ -116,21 +117,37 @@ if st.sidebar.button("Refresh Data Now"):
     st.rerun()
 
 # --- CACHED DATA LOADERS ---
-def _fetch_json(path, ts):
+def _read_repo_file(path, ts):
+    """Text of a repo file, or None if it doesn't exist. Tries GitHub first.
+    When GitHub refuses (a private repo answers 404 to a visitor who isn't
+    signed in) or is down, reads the copy in this app's own clone, which
+    Streamlit Cloud updates on every push. No access token needed."""
     url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/refs/heads/{BRANCH}/{path}?t={ts}"
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=15)
         if response.status_code == 200:
-            return response.json()
+            return response.text
+    except requests.RequestException:
+        pass
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path),
+                  encoding="utf-8") as f:
+            return f.read()
+    except OSError:
         return None
-    except Exception:
+
+def _fetch_json(path, ts):
+    text = _read_repo_file(path, ts)
+    try:
+        return json.loads(text) if text is not None else None
+    except ValueError:
         return None
 
 @st.cache_data(ttl=60)
 def load_ledger_data(ts):
     data = _fetch_json(FILE_PATH, ts)
     if data is None:
-        st.error("Failed to fetch ledger data from GitHub.")
+        st.error("Failed to load ledger data from GitHub or from this app's own copy.")
     return data
 
 @st.cache_data(ttl=60)
@@ -148,12 +165,7 @@ def load_state_json(ts):
 
 @st.cache_data(ttl=60)
 def _fetch_text(path, ts):
-    url = f"https://raw.githubusercontent.com/{GITHUB_USER}/{REPO_NAME}/refs/heads/{BRANCH}/{path}?t={ts}"
-    try:
-        response = requests.get(url)
-        return response.text if response.status_code == 200 else None
-    except Exception:
-        return None
+    return _read_repo_file(path, ts)
 
 def _run_health_check(ledger_data, state_data):
     """Shared by the heartbeat banner and the Office/Healer card -- runs the
