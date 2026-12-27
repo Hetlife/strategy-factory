@@ -10,7 +10,14 @@ live. Format: `STATUS | date found | short id | what broke | fix / next step`.
 
 ## OPEN
 
-- **FIXED ON BRANCH, NOT MERGED | 2026-12-23 | withdrawn-close-double-counts | HIGH** --
+- **FIXED ON BRANCH, NOT MERGED | 2026-12-27 | learning-step-cannot-fire | MEDIUM** --
+  `propose_evolutions()` only replaced strategies ranked below 10th. After 18
+  were retired on 2026-12-23 only two adjustable ones were left, so it could
+  never run. **Fix:** a paper strategy clearly behind Nifty also qualifies, at
+  any rank. The advisor's trust score now also requires a child to beat Nifty:
+  beating its parent alone happens 94% of the time by luck. See Q9.
+
+- **FIXED, MERGED (PR #36) | 2026-12-23 | withdrawn-close-double-counts | HIGH** --
   Yahoo blanked ^NSEI's 2026-12-22 close after we had recorded it. The next
   session's return would then have spanned both days, counting 12-22 twice for
   the benchmark. **Fix:** a session waits if a held ticker's previous close was

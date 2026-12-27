@@ -413,7 +413,7 @@ with tab_arena:
         st.caption(
             "Historical-parameter advisors trained monthly on price data (advisors.py). "
             "They only ever propose a mutated REPLACEMENT for a paper-tier (rung 0) "
-            "contestant ranked outside the tournament's top 10 — never a real-money "
+            "contestant ranked outside the top 10, or clearly behind Nifty — never a real-money "
             "rung, and never an edit in place."
         )
 
@@ -425,7 +425,7 @@ with tab_arena:
                                   "recommended parameters into evolved contestants "
                                   "(0 = ignore advisor, 1 = fully adopt its pick). "
                                   "Self-tunes each week based on whether prior "
-                                  "advisor-evolved children beat the parent they replaced.")
+                                  "advisor-evolved children beat both Nifty and the parent they replaced.")
             history = advisor_state.get("history", [])
             if history:
                 hist_df = pd.DataFrame(history)
