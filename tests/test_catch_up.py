@@ -181,13 +181,22 @@ class Learning(Base):
         self.assertTrue(con["mom_nifty100_lb90"]["evolved_out"])
         child = con[born[0]]
         child.update(days_on_rung=126, days_in_market=100, sum_ret=0.05, sum_sq=0.01)
-        adv = self.f.update_advisor_trust(con, {"trust_weight": 0.25, "history": []})
-        self.assertEqual(adv["trust_weight"], 0.3)
+        days = [str(d.date()) for d in pd.bdate_range("2027-01-01", periods=126)]
+        child["history"] = [[d, 0.0005, 1] for d in days]
+
+        def trust_after(nifty_daily):
+            child["trust_scored"] = False
+            return self.f.update_advisor_trust(con, {"trust_weight": 0.25, "history": []},
+                                               {d: nifty_daily for d in days})["trust_weight"]
+        self.assertEqual(trust_after(0.0002), 0.3)
+        # Beating a parent that was replaced for doing badly proves nothing if
+        # the child still trailed Nifty over its own days.
+        self.assertEqual(trust_after(0.0009), 0.2)
 
     def test_child_retired_early_counts_against_the_advisor(self):
         lineage = dict(mechanism="advisor_evolve", parent_mean_ret=-0.0005)
         con = {"c": self.stats(days_on_rung=40, retired=True, sum_ret=-0.12, lineage=lineage)}
-        adv = self.f.update_advisor_trust(con, {"trust_weight": 0.25, "history": []})
+        adv = self.f.update_advisor_trust(con, {"trust_weight": 0.25, "history": []}, {})
         self.assertEqual(adv["trust_weight"], 0.2)
 
     def test_crude_strategy_learns_from_crude_not_steel(self):
@@ -201,8 +210,41 @@ class Learning(Base):
         self.assertEqual(born, [])
         lineage = dict(mechanism="advisor_evolve", parent_mean_ret=math.nan)
         adv = self.f.update_advisor_trust({"c": self.stats(lineage=lineage)},
-                                          {"trust_weight": 0.25, "history": []})
+                                          {"trust_weight": 0.25, "history": []}, {})
         self.assertEqual(adv["history"], [])
+
+    def small_group(self, daily_gap, days=126, name="mom_nifty100_lb90", **kw):
+        """A group too small for the rank rule: Nifty and one strategy that
+        returns `daily_gap` more than Nifty a day, with day-to-day noise."""
+        dates = [str(d.date()) for d in pd.bdate_range("2026-01-01", periods=days)]
+        nifty = [0.01 if i % 3 else -0.015 for i in range(days)]
+        mine = [n + daily_gap + (0.007 if i % 2 else -0.007) for i, n in enumerate(nifty)]
+        kw.setdefault("days_on_rung", days)
+        reg = {k: self.f.seed_registry()[k] for k in ("nifty_benchmark", name)}
+        con = {"nifty_benchmark": self.stats(history=[[d, r, 1] for d, r in zip(dates, nifty)]),
+               name: self.stats(history=[[d, r, 1] for d, r in zip(dates, mine)], **kw)}
+        rows = [dict(strategy=name), dict(strategy="nifty_benchmark")]
+        bank = {"momentum": {"nifty100": [dict(params=dict(lookback=30))]}}
+        return self.f.propose_evolutions(rows, reg, con, bank, 0.25), reg, con
+
+    def test_small_group_replaces_a_strategy_clearly_behind_nifty(self):
+        born, reg, con = self.small_group(-0.002)
+        self.assertEqual(born, ["mom_nifty100_lb90_evo1"])
+        self.assertEqual(reg[born[0]]["lookback"], 75)
+        self.assertEqual(reg["mom_nifty100_lb90"]["lookback"], 90)   # never edited
+        self.assertTrue(con["mom_nifty100_lb90"]["evolved_out"])
+        self.assertFalse(con["nifty_benchmark"]["retired"])
+
+    def test_small_group_keeps_a_strategy_that_may_just_be_unlucky(self):
+        self.assertEqual(self.small_group(-0.0005)[0], [])           # behind, within luck
+        self.assertEqual(self.small_group(0.002)[0], [])             # ahead
+        self.assertEqual(self.small_group(-0.002, days=125)[0], [])  # too early
+        self.assertEqual(self.small_group(-0.002, trades=9)[0], [])
+        self.assertEqual(self.small_group(-0.002, rung=1)[0], [])    # real money
+
+    def test_monthly_test_is_never_adjusted(self):
+        # A2_monthly_momentum.md fixes its rules for the whole test.
+        self.assertEqual(self.small_group(-0.002, name="mom_nifty100_monthly")[0], [])
 
     def test_every_live_family_has_a_training_bucket(self):
         import advisors

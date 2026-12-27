@@ -184,8 +184,10 @@ ADVISOR_STATE_PATH = os.path.join(STATE_DIR, "advisor_state.json")
 # s["history"][-1300:] in update()) so it can't grow unbounded.
 MARKET_LOG_PATH = os.path.join(STATE_DIR, "market_log.json")
 MARKET_LOG_MAX_DAYS = 1300
-EVOLUTION_TOP_N = 10          # only contestants ranked outside the overall
-                               # top N are candidates for advisor-informed evolution
+EVOLUTION_TOP_N = 10          # contestants ranked outside the overall top N are
+                               # candidates for advisor-informed evolution, and so is
+                               # any clearly behind the benchmark, see
+                               # clearly_behind_benchmark()
 PARAM_BOUNDS = {               # mechanism-bounded blend ranges, mirrors seed grid
     "threshold": (0.02, 0.08, 3), "hold": (2, 5, 0),
     "lookback": (20, 120, 0), "lb": (10, 40, 0), "drop": (-0.08, -0.03, 3),
@@ -1103,19 +1105,34 @@ def mutate_params(current, advisor_params, weight):
             out[key] = round(blended, decimals) if decimals else int(round(blended))
     return out
 
+def clearly_behind_benchmark(s, bench_map, n_tests):
+    """True if this contestant trails the benchmark by more than luck explains:
+    promotion_check()'s beat-the-benchmark test turned upside down, with the
+    same alpha and the same correction for the number of contestants. False
+    when there is no benchmark or too little history. How often it is fooled:
+    docs/research/Q9_small_group_learning.md."""
+    n_paired, _, ex_sharpe = excess_return_stats(s.get("history", []), bench_map)
+    return ex_sharpe <= -multiplicity_sharpe_floor(
+        n_paired, n_tests, RULES["promotion_alpha"])
+
 def propose_evolutions(rows, reg, con, bank, trust_weight):
     """Rank all live contestants tournament-wide (same order as the report
-    table); any rung-0 contestant outside the top EVOLUTION_TOP_N, with
+    table); any rung-0 contestant outside the top EVOLUTION_TOP_N, or clearly
+    behind the benchmark (the only route when the arena is small), with
     enough evaluation history, gets retired in favor of ONE new registry
     key mutated toward the advisor bank's best pick. Never mutates an
     entry in place (Law 2's mechanical invariant) and never touches a
     contestant already on a real-money rung."""
     born = []
+    bench_map = benchmark_returns(reg, con)
+    n_tests = sum(1 for n, c in con.items()
+                  if not c["retired"] and not reg.get(n, {}).get("permanent"))
     for rank, r in enumerate(rows, start=1):
-        if rank <= EVOLUTION_TOP_N:
-            continue
         name = r["strategy"]
-        s = con[name]
+        s = con.get(name)
+        if s is None or (rank <= EVOLUTION_TOP_N
+                         and not clearly_behind_benchmark(s, bench_map, n_tests)):
+            continue
         if (reg.get(name, {}).get("permanent")
                 or s["rung"] != 0 or s["retired"] or s["evolved_out"]
                 or not finite_record(s)
@@ -1244,13 +1261,15 @@ def attempt_breeding(reg, con):
         born.append(child)
     return born
 
-def update_advisor_trust(con, adv_state):
+def update_advisor_trust(con, adv_state, bench_map):
     """'How much to listen to the advisor' is decided collectively: every
     advisor-evolved lineage child that has finished its own evaluation
     window -- or was retired before reaching it, which is a verdict too;
     counting only survivors would flatter the advisor -- is scored against
-    the parent it replaced. If most of them beat their parent's mean
-    return, nudge trust_weight up; otherwise nudge it down. Only scores mechanism="advisor_evolve" lineage -- crossover and
+    the parent it replaced AND against the benchmark over its own days. If
+    most of them beat both, nudge trust_weight up; otherwise nudge it down.
+    The parent alone is too easy a bar: it was replaced after a bad run, so
+    a no-better child beats it 94% of the time (Q9). Only scores mechanism="advisor_evolve" lineage -- crossover and
     spawn_neighbor children don't have a single "parent replaced" to
     compare against, so they're not part of this vote."""
     beat, total = 0, 0
@@ -1263,7 +1282,8 @@ def update_advisor_trust(con, adv_state):
             continue
         child_mean = s["sum_ret"] / max(s["days_in_market"], 1)
         total += 1
-        if child_mean > s["lineage"]["parent_mean_ret"]:
+        excess = excess_return_stats(s.get("history", []), bench_map)[1]   # nan: no
+        if child_mean > s["lineage"]["parent_mean_ret"] and excess > 0:
             beat += 1
         s["trust_scored"] = True
     if total == 0:
@@ -1523,9 +1543,9 @@ def report():
     evolved = propose_evolutions(ranked_rows, reg, con, bank,
                                   adv_state["trust_weight"])
     if evolved:
-        print(f"  advisor-evolved (rank > {EVOLUTION_TOP_N}, paper tier): "
+        print(f"  advisor-evolved (rank > {EVOLUTION_TOP_N} or clearly behind benchmark, paper tier): "
               f"{evolved}  [trust_weight={adv_state['trust_weight']}]")
-    adv_state = update_advisor_trust(con, adv_state)
+    adv_state = update_advisor_trust(con, adv_state, bench_map)
     save_json(ADVISOR_STATE_PATH, adv_state)
 
     # breeding: profitable top-BREEDING_TOP_N paper-tier contestants mate
