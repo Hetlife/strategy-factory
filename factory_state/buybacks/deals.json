@@ -254,5 +254,25 @@
   "status": "before_start",
   "symbol": "ALLDIGI.NS",
   "url": "https://www.sebi.gov.in/filings/buybacks/dec-2026/alldigi-tech-limited_106140.html"
+ },
+ "106495": {
+  "company": "Vedanta Aluminium Metal Limited",
+  "docs": {
+   "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Vedanta%20Aluminium%20Metal%20Limited-pa_p.pdf": {
+    "close_date": null,
+    "ids": {},
+    "kind": "announcement",
+    "offer_price": 425.0,
+    "record_date": "2026-12-29",
+    "sme": false
+   }
+  },
+  "first_seen": "2026-12-28T10:15:26+00:00",
+  "ids": {},
+  "listed": "2026-12-24",
+  "offer_price": 425.0,
+  "record_date": "2026-12-29",
+  "symbol": "VAML.NS",
+  "url": "https://www.sebi.gov.in/filings/buybacks/dec-2026/vedanta-aluminium-metal-limited_106495.html"
  }
 }
