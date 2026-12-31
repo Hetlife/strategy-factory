@@ -256,12 +256,22 @@
   "url": "https://www.sebi.gov.in/filings/buybacks/dec-2026/alldigi-tech-limited_106140.html"
  },
  "106495": {
+  "buy_date": "2026-12-28",
+  "close_date": "2027-01-07",
   "company": "Vedanta Aluminium Metal Limited",
   "docs": {
    "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Vedanta%20Aluminium%20Metal%20Limited-pa_p.pdf": {
     "close_date": null,
     "ids": {},
     "kind": "announcement",
+    "offer_price": 425.0,
+    "record_date": "2026-12-29",
+    "sme": false
+   },
+   "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Vedanta%20Aluminium%20Metal%20Limited_LO_p.pdf": {
+    "close_date": "2027-01-07",
+    "ids": {},
+    "kind": "letter",
     "offer_price": 425.0,
     "record_date": "2026-12-29",
     "sme": false
@@ -272,7 +282,16 @@
   "listed": "2026-12-24",
   "offer_price": 425.0,
   "record_date": "2026-12-29",
+  "status": "seen_too_late",
   "symbol": "VAML.NS",
   "url": "https://www.sebi.gov.in/filings/buybacks/dec-2026/vedanta-aluminium-metal-limited_106495.html"
+ },
+ "106594": {
+  "company": "KAMA Holdings Limited",
+  "docs": {},
+  "first_seen": "2026-12-31T20:51:27+00:00",
+  "listed": "2026-12-28",
+  "symbol": "KAMAHOLD.NS",
+  "url": "https://www.sebi.gov.in/filings/buybacks/dec-2026/kama-holdings-limited_106594.html"
  }
 }
