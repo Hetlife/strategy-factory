@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T17:50:25.213934+00:00",
+ "generated_at": "2027-01-01T08:45:01.941846+00:00",
  "train_period": "5y",
  "advisors": [
   "sharpe",
@@ -17,9 +17,9 @@
       "threshold": 0.03,
       "hold": 5
      },
-     "sharpe": 0.728,
-     "robustness": 0.548,
-     "cost_efficiency": 5.9496,
+     "sharpe": 0.659,
+     "robustness": 0.525,
+     "cost_efficiency": 5.6111,
      "ensemble_rank": 1.0
     },
     {
@@ -30,9 +30,9 @@
       "threshold": 0.03,
       "hold": 4
      },
-     "sharpe": 0.566,
-     "robustness": 0.455,
-     "cost_efficiency": 4.4404,
+     "sharpe": 0.521,
+     "robustness": 0.432,
+     "cost_efficiency": 4.2675,
      "ensemble_rank": 2.0
     },
     {
@@ -43,9 +43,9 @@
       "threshold": 0.03,
       "hold": 3
      },
-     "sharpe": 0.405,
-     "robustness": 0.151,
-     "cost_efficiency": 2.7778,
+     "sharpe": 0.377,
+     "robustness": 0.116,
+     "cost_efficiency": 2.6914,
      "ensemble_rank": 3.0
     },
     {
@@ -56,10 +56,10 @@
       "threshold": 0.03,
       "hold": 2
      },
-     "sharpe": -0.018,
-     "robustness": -0.29,
-     "cost_efficiency": -0.0953,
-     "ensemble_rank": 7.0
+     "sharpe": -0.056,
+     "robustness": -0.342,
+     "cost_efficiency": -0.312,
+     "ensemble_rank": 7.67
     },
     {
      "params": {
@@ -69,9 +69,9 @@
       "threshold": 0.02,
       "hold": 5
      },
-     "sharpe": -0.098,
-     "robustness": -0.217,
-     "cost_efficiency": -0.4311,
+     "sharpe": -0.088,
+     "robustness": -0.278,
+     "cost_efficiency": -0.3805,
      "ensemble_rank": 8.0
     }
    ],
@@ -82,12 +82,12 @@
       "sector": "infra",
       "leader": "LT.NS",
       "threshold": 0.03,
-      "hold": 5
+      "hold": 2
      },
-     "sharpe": 0.569,
-     "robustness": -0.635,
-     "cost_efficiency": 5.5876,
-     "ensemble_rank": 1.0
+     "sharpe": 0.089,
+     "robustness": -0.748,
+     "cost_efficiency": 0.5969,
+     "ensemble_rank": 2.33
     },
     {
      "params": {
@@ -97,10 +97,10 @@
       "threshold": 0.03,
       "hold": 4
      },
-     "sharpe": 0.367,
-     "robustness": -0.783,
-     "cost_efficiency": 3.1491,
-     "ensemble_rank": 2.33
+     "sharpe": 0.208,
+     "robustness": -1.139,
+     "cost_efficiency": 1.8512,
+     "ensemble_rank": 4.0
     },
     {
      "params": {
@@ -108,12 +108,12 @@
       "sector": "infra",
       "leader": "LT.NS",
       "threshold": 0.03,
-      "hold": 2
+      "hold": 5
      },
-     "sharpe": 0.092,
-     "robustness": -0.739,
-     "cost_efficiency": 0.5927,
-     "ensemble_rank": 3.0
+     "sharpe": 0.35,
+     "robustness": -1.171,
+     "cost_efficiency": 3.5568,
+     "ensemble_rank": 4.0
     },
     {
      "params": {
@@ -123,23 +123,23 @@
       "threshold": 0.03,
       "hold": 3
      },
-     "sharpe": 0.091,
-     "robustness": -1.017,
-     "cost_efficiency": 0.6841,
-     "ensemble_rank": 5.0
+     "sharpe": 0.022,
+     "robustness": -1.166,
+     "cost_efficiency": 0.1712,
+     "ensemble_rank": 5.67
     },
     {
      "params": {
       "fn": "event_drift",
       "sector": "infra",
       "leader": "LT.NS",
-      "threshold": 0.02,
-      "hold": 4
+      "threshold": 0.07,
+      "hold": 5
      },
-     "sharpe": -0.097,
-     "robustness": -1.227,
-     "cost_efficiency": -0.476,
-     "ensemble_rank": 7.67
+     "sharpe": -0.189,
+     "robustness": -0.921,
+     "cost_efficiency": -9.3712,
+     "ensemble_rank": 6.67
     }
    ],
    "steel": [
@@ -149,25 +149,12 @@
       "sector": "steel",
       "leader": "TATASTEEL.NS",
       "threshold": 0.06,
-      "hold": 2
-     },
-     "sharpe": 0.286,
-     "robustness": -0.035,
-     "cost_efficiency": 4.235,
-     "ensemble_rank": 1.33
-    },
-    {
-     "params": {
-      "fn": "event_drift",
-      "sector": "steel",
-      "leader": "TATASTEEL.NS",
-      "threshold": 0.06,
       "hold": 5
      },
-     "sharpe": 0.174,
-     "robustness": 0.017,
-     "cost_efficiency": 3.3457,
-     "ensemble_rank": 2.33
+     "sharpe": 0.196,
+     "robustness": 0.006,
+     "cost_efficiency": 3.6456,
+     "ensemble_rank": 2.0
     },
     {
      "params": {
@@ -177,9 +164,22 @@
       "threshold": 0.06,
       "hold": 3
      },
-     "sharpe": 0.198,
-     "robustness": -0.488,
-     "cost_efficiency": 3.4039,
+     "sharpe": 0.349,
+     "robustness": -0.362,
+     "cost_efficiency": 6.0024,
+     "ensemble_rank": 2.67
+    },
+    {
+     "params": {
+      "fn": "event_drift",
+      "sector": "steel",
+      "leader": "TATASTEEL.NS",
+      "threshold": 0.06,
+      "hold": 2
+     },
+     "sharpe": 0.227,
+     "robustness": -0.198,
+     "cost_efficiency": 3.6005,
      "ensemble_rank": 3.33
     },
     {
@@ -190,9 +190,9 @@
       "threshold": 0.06,
       "hold": 4
      },
-     "sharpe": 0.16,
-     "robustness": -0.043,
-     "cost_efficiency": 3.0491,
+     "sharpe": 0.137,
+     "robustness": -0.18,
+     "cost_efficiency": 2.5402,
      "ensemble_rank": 3.67
     },
     {
@@ -203,10 +203,10 @@
       "threshold": 0.05,
       "hold": 4
      },
-     "sharpe": -0.004,
-     "robustness": -0.303,
-     "cost_efficiency": -0.0607,
-     "ensemble_rank": 4.67
+     "sharpe": 0.102,
+     "robustness": -0.155,
+     "cost_efficiency": 1.5242,
+     "ensemble_rank": 4.0
     }
    ]
   },
@@ -219,10 +219,10 @@
       "lookback": 120,
       "top_frac": 0.34
      },
-     "sharpe": -0.055,
-     "robustness": -0.648,
-     "cost_efficiency": -0.3096,
-     "ensemble_rank": 1.0
+     "sharpe": -0.125,
+     "robustness": -0.935,
+     "cost_efficiency": -0.6945,
+     "ensemble_rank": 1.33
     },
     {
      "params": {
@@ -231,10 +231,10 @@
       "lookback": 30,
       "top_frac": 0.34
      },
-     "sharpe": -0.101,
-     "robustness": -0.885,
-     "cost_efficiency": -0.3177,
-     "ensemble_rank": 3.0
+     "sharpe": -0.181,
+     "robustness": -1.066,
+     "cost_efficiency": -0.5647,
+     "ensemble_rank": 2.33
     },
     {
      "params": {
@@ -243,9 +243,9 @@
       "lookback": 40,
       "top_frac": 0.34
      },
-     "sharpe": -0.232,
-     "robustness": -0.831,
-     "cost_efficiency": -0.7716,
+     "sharpe": -0.303,
+     "robustness": -1.057,
+     "cost_efficiency": -1.007,
      "ensemble_rank": 3.0
     },
     {
@@ -255,9 +255,9 @@
       "lookback": 60,
       "top_frac": 0.34
      },
-     "sharpe": -0.296,
-     "robustness": -0.652,
-     "cost_efficiency": -1.12,
+     "sharpe": -0.411,
+     "robustness": -1.031,
+     "cost_efficiency": -1.5125,
      "ensemble_rank": 4.0
     },
     {
@@ -267,10 +267,10 @@
       "lookback": 90,
       "top_frac": 0.34
      },
-     "sharpe": -0.257,
-     "robustness": -0.878,
-     "cost_efficiency": -1.3175,
-     "ensemble_rank": 4.67
+     "sharpe": -0.341,
+     "robustness": -1.18,
+     "cost_efficiency": -1.7379,
+     "ensemble_rank": 5.0
     }
    ],
    "infra": [
@@ -281,22 +281,10 @@
       "lookback": 60,
       "top_frac": 0.34
      },
-     "sharpe": 0.377,
-     "robustness": -1.137,
-     "cost_efficiency": 5.995,
-     "ensemble_rank": 1.0
-    },
-    {
-     "params": {
-      "fn": "momentum",
-      "sector": "infra",
-      "lookback": 40,
-      "top_frac": 0.34
-     },
-     "sharpe": 0.189,
-     "robustness": -1.455,
-     "cost_efficiency": 2.1777,
-     "ensemble_rank": 2.67
+     "sharpe": 0.485,
+     "robustness": -1.095,
+     "cost_efficiency": 8.349,
+     "ensemble_rank": 1.33
     },
     {
      "params": {
@@ -305,9 +293,21 @@
       "lookback": 90,
       "top_frac": 0.34
      },
-     "sharpe": -0.086,
-     "robustness": -1.159,
-     "cost_efficiency": -1.3334,
+     "sharpe": 0.023,
+     "robustness": -1.076,
+     "cost_efficiency": 0.3779,
+     "ensemble_rank": 2.33
+    },
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "infra",
+      "lookback": 40,
+      "top_frac": 0.34
+     },
+     "sharpe": 0.271,
+     "robustness": -1.421,
+     "cost_efficiency": 3.2479,
      "ensemble_rank": 2.67
     },
     {
@@ -317,9 +317,9 @@
       "lookback": 120,
       "top_frac": 0.34
      },
-     "sharpe": -0.119,
-     "robustness": -1.24,
-     "cost_efficiency": -2.0681,
+     "sharpe": -0.05,
+     "robustness": -1.245,
+     "cost_efficiency": -0.893,
      "ensemble_rank": 3.67
     },
     {
@@ -329,9 +329,9 @@
       "lookback": 20,
       "top_frac": 0.34
      },
-     "sharpe": -0.62,
-     "robustness": -2.094,
-     "cost_efficiency": -4.2614,
+     "sharpe": -0.516,
+     "robustness": -1.991,
+     "cost_efficiency": -3.6161,
      "ensemble_rank": 5.33
     }
    ],
@@ -343,9 +343,9 @@
       "lookback": 40,
       "top_frac": 0.34
      },
-     "sharpe": -0.175,
-     "robustness": -1.016,
-     "cost_efficiency": -1.6475,
+     "sharpe": -0.26,
+     "robustness": -1.21,
+     "cost_efficiency": -2.3979,
      "ensemble_rank": 1.0
     },
     {
@@ -355,9 +355,9 @@
       "lookback": 30,
       "top_frac": 0.34
      },
-     "sharpe": -0.383,
-     "robustness": -1.369,
-     "cost_efficiency": -3.3453,
+     "sharpe": -0.433,
+     "robustness": -1.525,
+     "cost_efficiency": -3.8345,
      "ensemble_rank": 2.33
     },
     {
@@ -367,10 +367,10 @@
       "lookback": 60,
       "top_frac": 0.34
      },
-     "sharpe": -0.316,
-     "robustness": -1.588,
-     "cost_efficiency": -3.7844,
-     "ensemble_rank": 3.33
+     "sharpe": -0.332,
+     "robustness": -1.722,
+     "cost_efficiency": -4.0079,
+     "ensemble_rank": 3.0
     },
     {
      "params": {
@@ -379,10 +379,10 @@
       "lookback": 120,
       "top_frac": 0.34
      },
-     "sharpe": -0.41,
-     "robustness": -1.376,
-     "cost_efficiency": -5.2267,
-     "ensemble_rank": 3.67
+     "sharpe": -0.47,
+     "robustness": -1.609,
+     "cost_efficiency": -5.983,
+     "ensemble_rank": 4.0
     },
     {
      "params": {
@@ -391,9 +391,71 @@
       "lookback": 20,
       "top_frac": 0.34
      },
-     "sharpe": -1.007,
-     "robustness": -1.501,
-     "cost_efficiency": -5.5846,
+     "sharpe": -1.022,
+     "robustness": -1.817,
+     "cost_efficiency": -5.7438,
+     "ensemble_rank": 5.0
+    }
+   ],
+   "nifty100": [
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "nifty100",
+      "lookback": 120,
+      "top_frac": 0.1
+     },
+     "sharpe": 0.672,
+     "robustness": -0.828,
+     "cost_efficiency": 0.9144,
+     "ensemble_rank": 1.0
+    },
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "nifty100",
+      "lookback": 90,
+      "top_frac": 0.1
+     },
+     "sharpe": 0.578,
+     "robustness": -1.008,
+     "cost_efficiency": 0.6947,
+     "ensemble_rank": 2.0
+    },
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "nifty100",
+      "lookback": 60,
+      "top_frac": 0.1
+     },
+     "sharpe": 0.278,
+     "robustness": -1.095,
+     "cost_efficiency": 0.2886,
+     "ensemble_rank": 3.0
+    },
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "nifty100",
+      "lookback": 40,
+      "top_frac": 0.1
+     },
+     "sharpe": 0.105,
+     "robustness": -1.553,
+     "cost_efficiency": 0.1007,
+     "ensemble_rank": 4.0
+    },
+    {
+     "params": {
+      "fn": "momentum",
+      "sector": "nifty100",
+      "lookback": 30,
+      "top_frac": 0.1
+     },
+     "sharpe": -0.082,
+     "robustness": -1.72,
+     "cost_efficiency": -0.0737,
      "ensemble_rank": 5.0
     }
    ]
@@ -406,51 +468,25 @@
       "sector": "cement",
       "proxy": "TATASTEEL.NS",
       "lb": 40,
+      "drop": -0.08
+     },
+     "sharpe": 0.831,
+     "robustness": 0.699,
+     "cost_efficiency": 6.1143,
+     "ensemble_rank": 1.0
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "TATASTEEL.NS",
+      "lb": 40,
       "drop": -0.03
      },
-     "sharpe": 0.633,
-     "robustness": 0.464,
-     "cost_efficiency": 5.2126,
-     "ensemble_rank": 2.0
-    },
-    {
-     "params": {
-      "fn": "input_cost",
-      "sector": "cement",
-      "proxy": "TATASTEEL.NS",
-      "lb": 15,
-      "drop": -0.08
-     },
-     "sharpe": 0.704,
-     "robustness": 0.439,
-     "cost_efficiency": 4.2278,
-     "ensemble_rank": 2.67
-    },
-    {
-     "params": {
-      "fn": "input_cost",
-      "sector": "cement",
-      "proxy": "TATASTEEL.NS",
-      "lb": 40,
-      "drop": -0.08
-     },
-     "sharpe": 0.656,
-     "robustness": 0.158,
-     "cost_efficiency": 5.4952,
-     "ensemble_rank": 2.67
-    },
-    {
-     "params": {
-      "fn": "input_cost",
-      "sector": "cement",
-      "proxy": "TATASTEEL.NS",
-      "lb": 40,
-      "drop": -0.04
-     },
-     "sharpe": 0.439,
-     "robustness": 0.371,
-     "cost_efficiency": 3.2834,
-     "ensemble_rank": 5.0
+     "sharpe": 0.481,
+     "robustness": 0.182,
+     "cost_efficiency": 3.8426,
+     "ensemble_rank": 2.33
     },
     {
      "params": {
@@ -460,10 +496,170 @@
       "lb": 30,
       "drop": -0.03
      },
-     "sharpe": 0.523,
-     "robustness": -0.014,
-     "cost_efficiency": 4.7783,
+     "sharpe": 0.388,
+     "robustness": 0.347,
+     "cost_efficiency": 3.3433,
+     "ensemble_rank": 3.33
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "TATASTEEL.NS",
+      "lb": 15,
+      "drop": -0.08
+     },
+     "sharpe": 0.428,
+     "robustness": 0.052,
+     "cost_efficiency": 2.712,
+     "ensemble_rank": 4.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "TATASTEEL.NS",
+      "lb": 30,
+      "drop": -0.04
+     },
+     "sharpe": 0.428,
+     "robustness": -0.042,
+     "cost_efficiency": 3.1507,
+     "ensemble_rank": 5.17
+    }
+   ],
+   "cement:BZ=F": [
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "BZ=F",
+      "lb": 40,
+      "drop": -0.06
+     },
+     "sharpe": 0.42,
+     "robustness": -0.54,
+     "cost_efficiency": 2.4917,
+     "ensemble_rank": 3.0
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "BZ=F",
+      "lb": 15,
+      "drop": -0.08
+     },
+     "sharpe": 0.323,
+     "robustness": 0.289,
+     "cost_efficiency": 1.267,
+     "ensemble_rank": 4.33
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "BZ=F",
+      "lb": 10,
+      "drop": -0.08
+     },
+     "sharpe": 0.356,
+     "robustness": -0.189,
+     "cost_efficiency": 1.2975,
+     "ensemble_rank": 4.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "BZ=F",
+      "lb": 30,
+      "drop": -0.05
+     },
+     "sharpe": 0.361,
+     "robustness": -0.657,
+     "cost_efficiency": 1.7546,
      "ensemble_rank": 5.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "cement",
+      "proxy": "BZ=F",
+      "lb": 30,
+      "drop": -0.06
+     },
+     "sharpe": 0.357,
+     "robustness": -0.721,
+     "cost_efficiency": 2.1921,
+     "ensemble_rank": 5.67
+    }
+   ],
+   "steel:BZ=F": [
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "steel",
+      "proxy": "BZ=F",
+      "lb": 40,
+      "drop": -0.03
+     },
+     "sharpe": 0.631,
+     "robustness": -0.068,
+     "cost_efficiency": 5.3599,
+     "ensemble_rank": 1.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "steel",
+      "proxy": "BZ=F",
+      "lb": 40,
+      "drop": -0.04
+     },
+     "sharpe": 0.669,
+     "robustness": -0.198,
+     "cost_efficiency": 5.2701,
+     "ensemble_rank": 1.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "steel",
+      "proxy": "BZ=F",
+      "lb": 40,
+      "drop": -0.05
+     },
+     "sharpe": 0.612,
+     "robustness": -0.208,
+     "cost_efficiency": 4.5801,
+     "ensemble_rank": 3.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "steel",
+      "proxy": "BZ=F",
+      "lb": 40,
+      "drop": -0.06
+     },
+     "sharpe": 0.635,
+     "robustness": -0.307,
+     "cost_efficiency": 4.8657,
+     "ensemble_rank": 3.67
+    },
+    {
+     "params": {
+      "fn": "input_cost",
+      "sector": "steel",
+      "proxy": "BZ=F",
+      "lb": 30,
+      "drop": -0.03
+     },
+     "sharpe": 0.301,
+     "robustness": -0.291,
+     "cost_efficiency": 2.0238,
+     "ensemble_rank": 6.33
     }
    ]
   }
