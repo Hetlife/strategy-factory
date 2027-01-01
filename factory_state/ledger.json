@@ -8695,16 +8695,16 @@
   },
   "nifty_benchmark": {
    "rung": 0,
-   "days_on_rung": 87,
-   "equity": 1.0288084294512865,
+   "days_on_rung": 88,
+   "equity": 1.0382950623284508,
    "peak": 1.0727812964210086,
    "positions": {
     "^NSEI": 1.0
    },
    "trades": 1,
-   "days_in_market": 116,
-   "sum_ret": 0.03584142890688502,
-   "sum_sq": 0.006718706747470817,
+   "days_in_market": 117,
+   "sum_ret": 0.0450624195263184,
+   "sum_sq": 0.006803733415474495,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -9292,6 +9292,11 @@
      "2026-12-30",
      -0.007763,
      1.02881
+    ],
+    [
+     "2026-12-31",
+     0.009221,
+     1.0383
     ]
    ],
    "lineage": null,
@@ -10339,25 +10344,25 @@
   },
   "mom_nifty100_lb90": {
    "rung": 0,
-   "days_on_rung": 84,
-   "equity": 0.9071853835416296,
+   "days_on_rung": 85,
+   "equity": 0.9094330659272293,
    "peak": 1.0,
    "positions": {
     "DIVISLAB.NS": 0.1,
-    "ETERNAL.NS": 0.1,
     "INDHOTEL.NS": 0.1,
+    "ETERNAL.NS": 0.1,
     "PNB.NS": 0.1,
     "KOTAKBANK.NS": 0.1,
     "BANKBARODA.NS": 0.1,
-    "TECHM.NS": 0.1,
-    "SUNPHARMA.NS": 0.1,
-    "DLF.NS": 0.1,
-    "BOSCHLTD.NS": 0.1
+    "HDFCBANK.NS": 0.1,
+    "TRENT.NS": 0.1,
+    "BOSCHLTD.NS": 0.1,
+    "TECHM.NS": 0.1
    },
-   "trades": 66,
-   "days_in_market": 83,
-   "sum_ret": -0.06868048518735946,
-   "sum_sq": 0.008344817711621044,
+   "trades": 67,
+   "days_in_market": 84,
+   "sum_ret": -0.06620284122794642,
+   "sum_sq": 0.00835095643121066,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -10780,6 +10785,11 @@
      "2026-12-30",
      -0.005591,
      0.90719
+    ],
+    [
+     "2026-12-31",
+     0.002478,
+     0.90943
     ]
    ],
    "lineage": null,
@@ -10788,25 +10798,25 @@
   },
   "mom_nifty100_monthly": {
    "rung": 0,
-   "days_on_rung": 5,
-   "equity": 0.9932944177398857,
+   "days_on_rung": 6,
+   "equity": 0.9998081710014523,
    "peak": 1.0,
    "positions": {
-    "DIVISLAB.NS": 0.10346962570425991,
-    "KOTAKBANK.NS": 0.09948711266920883,
-    "ETERNAL.NS": 0.10106530199593344,
-    "INDHOTEL.NS": 0.10282618946073666,
-    "ZYDUSLIFE.NS": 0.0984482428190888,
-    "PNB.NS": 0.10151393171349406,
-    "TECHM.NS": 0.09840489317956658,
-    "HDFCBANK.NS": 0.09648116254098289,
-    "BANKBARODA.NS": 0.10004267044472596,
-    "DLF.NS": 0.09826086947200288
+    "DIVISLAB.NS": 0.10117121232472824,
+    "KOTAKBANK.NS": 0.10184531831385338,
+    "ETERNAL.NS": 0.10125673794477504,
+    "INDHOTEL.NS": 0.1042174216335058,
+    "ZYDUSLIFE.NS": 0.09702080403814932,
+    "PNB.NS": 0.10032838640498026,
+    "TECHM.NS": 0.09902041931903588,
+    "HDFCBANK.NS": 0.09770787743787189,
+    "BANKBARODA.NS": 0.09793646761689631,
+    "DLF.NS": 0.09949535496620376
    },
    "trades": 1,
-   "days_in_market": 5,
-   "sum_ret": -0.005361025131697577,
-   "sum_sq": 0.0001324151946056037,
+   "days_in_market": 6,
+   "sum_ret": 0.001196701505272602,
+   "sum_sq": 0.00017541897325083192,
    "paper_failures": 0,
    "retired": false,
    "history": [
@@ -10834,6 +10844,11 @@
      "2026-12-30",
      -0.002173,
      0.99329
+    ],
+    [
+     "2026-12-31",
+     0.006558,
+     0.99981
     ]
    ],
    "lineage": null,
