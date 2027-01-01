@@ -1,6 +1,6 @@
 # Buyback paper test
 
-Updated 2027-01-01. Paper only, no real money. Rules: `docs/research/Q8_buyback_paper_test.md`.
+Updated 2027-01-02. Paper only, no real money. Rules: `docs/research/Q8_buyback_paper_test.md`.
 
 **TOO EARLY: 0 of 25 deals finished.**
 
